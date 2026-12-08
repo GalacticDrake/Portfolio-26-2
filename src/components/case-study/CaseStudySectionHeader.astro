@@ -1,0 +1,53 @@
+---
+interface Props {
+  eyebrow: string;
+  heading: string;
+  class?: string;
+}
+
+const { eyebrow, heading, class: className = '' } = Astro.props;
+---
+
+<div class:list={['cs-section-header', className]}>
+  <span class="cs-section-header__pill">{eyebrow}</span>
+  <h2 class="cs-section-header__title">{heading}</h2>
+</div>
+
+<style>
+  .cs-section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+
+  .cs-section-header__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--spacing-xs) 14px;
+    border-radius: var(--radius-full);
+    background-color: var(--surface-card);
+    color: var(--accent-deep);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 0.96px;
+    text-transform: uppercase;
+  }
+
+  .cs-section-header__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 44px;
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 768px) {
+    .cs-section-header__title {
+      font-size: 28px;
+      line-height: 34px;
+    }
+  }
+</style>

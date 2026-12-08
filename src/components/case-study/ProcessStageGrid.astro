@@ -1,0 +1,204 @@
+---
+export interface ProcessStage {
+  stageLabel: string;
+  title: string;
+  description: string;
+  aiLabel?: string;
+  aiDescription?: string;
+}
+
+interface Props {
+  heading: string;
+  subheading: string;
+  stages: ProcessStage[];
+  surfaceTint?: 'subtle' | 'tinted';
+}
+
+const { heading, subheading, stages, surfaceTint = 'subtle' } = Astro.props;
+---
+
+<div class:list={['cs-process-group', surfaceTint === 'tinted' && 'cs-process-group--tinted']}>
+  <div class="cs-process-group__header">
+    <h3 class="cs-process-group__title">{heading}</h3>
+    <p class="cs-process-group__sub">{subheading}</p>
+  </div>
+
+  <div class="cs-process-group__grid">
+    {
+      stages.map((stage) => (
+        <article class="cs-stage-card">
+          <div class="cs-stage-card__top">
+            <div class="cs-stage-card__title-row">
+              <h4 class="cs-stage-card__title">{stage.title}</h4>
+              <span class="cs-stage-card__label">{stage.stageLabel}</span>
+            </div>
+            <p class="cs-stage-card__desc">{stage.description}</p>
+          </div>
+
+          {stage.aiDescription && (
+            <div class="cs-stage-card__ai">
+              <p class="cs-stage-card__ai-label">{stage.aiLabel ?? 'AI ACCELERATED'}</p>
+              <p class="cs-stage-card__ai-desc">{stage.aiDescription}</p>
+            </div>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .cs-process-group {
+    background-color: var(--surface-subtle);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 28px;
+    padding: var(--spacing-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+  }
+
+  .cs-process-group--tinted {
+    background-color: rgba(237, 247, 252, 0.55);
+  }
+
+  .cs-process-group__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+  }
+
+  .cs-process-group__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 30px;
+    color: var(--ink-primary);
+  }
+
+  .cs-process-group__sub {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-muted);
+  }
+
+  .cs-process-group__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  .cs-stage-card {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-base);
+  }
+
+  .cs-stage-card__top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .cs-stage-card__title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+  }
+
+  .cs-stage-card__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 28px;
+    color: var(--ink-primary);
+  }
+
+  :global([data-theme='dc-001']) .cs-stage-card__title {
+    font-weight: 500;
+    font-size: 22px;
+  }
+
+  :global([data-theme='dc-001']) .cs-stage-card__label {
+    color: var(--accent-deep);
+  }
+
+  :global([data-theme='dc-001']) .cs-stage-card__desc {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  :global([data-theme='dc-001']) .cs-process-group {
+    padding: var(--spacing-xl);
+    gap: var(--spacing-xl);
+  }
+
+  .cs-stage-card__label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .cs-stage-card__desc {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-muted);
+  }
+
+  .cs-stage-card__ai {
+    background-color: var(--cs-surface-callout, var(--surface-card));
+    border-radius: 12px;
+    padding: var(--spacing-base);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .cs-stage-card__ai-label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--cs-status-success-ink, var(--accent-deep));
+  }
+
+  .cs-stage-card__ai-desc {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 900px) {
+    .cs-process-group__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cs-process-group {
+      padding: var(--spacing-lg);
+      border-radius: 20px;
+    }
+
+    .cs-stage-card {
+      padding: var(--spacing-lg);
+    }
+  }
+</style>

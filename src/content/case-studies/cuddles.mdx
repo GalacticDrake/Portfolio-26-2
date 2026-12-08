@@ -1,0 +1,320 @@
+---
+theme: cs-001
+title: "Cuddles — Auditing & Fixing an AI-Built Couples App"
+subtitle: "An external UX evaluation of Clavis Data's AI-built Android app for couples—turning 81 observations across 13 user journeys into 15 prioritised findings and annotated Figma redesigns."
+tags:
+  - "UX AUDIT & REDESIGN"
+  - "MOBILE (ANDROID)"
+  - "AI-AUGMENTED WORKFLOW"
+metadata:
+  - label: ROLE
+    value: "UX Researcher & Product Designer (Solo)"
+  - label: TIMELINE
+    value: "~2.5 weeks (10 Nov – 26 Nov 2026)"
+  - label: PLATFORM
+    value: "Android (Oppo A57, Samsung Galaxy A35, Mumuplayer) — v1.17.3 / v1.18.2"
+  - label: "TOOLS & LENSES"
+    value: "Figma, Obsidian, Antigravity · Nielsen's 10 Heuristics, MD3 & WCAG 2.2"
+heroVisual:
+  title: "HERO VISUAL PLACEHOLDER (1200 × 480)"
+  caption: "cuddles-hero-placeholder.png — Composite showing Cuddles mobile screens + Figma recommendation flows"
+tldr:
+  eyebrow: "AT A GLANCE"
+  heading: "Overview"
+  kpis:
+    - value: "13"
+      label: "User Journeys Audited"
+    - value: "81"
+      label: "Raw Observations Logged"
+    - value: "15"
+      label: "Prioritised Findings"
+    - value: "30"
+      label: "Strengths Preserved"
+  summary:
+    - label: "THE PRODUCT"
+      body: "A mobile app by Clavis Data for couples to track and share daily life across Money (shared expenses), Gym (workouts), and Food (meals)—wholly built using AI-assisted development tools."
+    - label: "THE CHALLENGE"
+      body: "AI enabled rapid development, but usability lagged: couples hit silent partner-sync failures, broken food-sharing visibility, buried summaries under Tools, and misleading UI signifiers."
+    - label: "MY ROLE & SCOPE"
+      body: "As a solo UX researcher, I audited 13 user journeys (v1.17.3 & v1.18.2), consolidated 81 observations into 15 prioritised findings (1 Critical, 8 High, 5 Medium, 1 Low) + 30 strengths to preserve, and delivered a 30-page report with annotated Figma flows in ~2.5 weeks."
+    - label: "KEY OUTCOME"
+      body: "Delivered tiered, engineering-ready recommendations used by Clavis Data as a flexible reference roadmap for ongoing product updates."
+---
+
+import CaseStudySection from "../../components/case-study/CaseStudySection.astro";
+import TwoColumnGrid from "../../components/case-study/TwoColumnGrid.astro";
+import InfoCard from "../../components/case-study/InfoCard.astro";
+import ImagePlaceholder from "../../components/common/ImagePlaceholder.astro";
+import ProcessStageGrid from "../../components/case-study/ProcessStageGrid.astro";
+import BreakdownCard from "../../components/case-study/BreakdownCard.astro";
+import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
+
+<CaseStudySection eyebrow="01 — CONTEXT" heading="Problem Statement & Constraints">
+  <TwoColumnGrid columns={2}>
+    <InfoCard variant="elevated" title="Why This Audit Happened">
+      <p>
+        AI coding tools are great at turning an idea into a working app quickly, but AI without UX expertise rarely produces a satisfactory, usable product.
+      </p>
+      <p>
+        Clavis Data brought me in to answer: &ldquo;AI is great in realising an ambition, but the usability remains questionable. What recommendations will make the overall experience genuinely usable?&rdquo;
+      </p>
+    </InfoCard>
+
+    <InfoCard variant="warm" title="Scope & Evaluation Boundaries">
+      <ul>
+        <li>
+          <strong>Target Users:</strong> Couples (including lower technical proficiency) coordinating daily fitness, finances, and meals in a localised context (e.g., &ldquo;Makan&rdquo;).
+        </li>
+        <li>
+          <strong>Platform:</strong> Android v1.17.3, re-verified on v1.18.2 across Login/Signup, Money, Gym, Food, and Partner Sharing.
+        </li>
+        <li>
+          <strong>Constraints:</strong> Expert inspection prior to user recruitment; Settings deep-dive and tablet responsiveness were out of scope.
+        </li>
+      </ul>
+    </InfoCard>
+
+  </TwoColumnGrid>
+</CaseStudySection>
+
+<CaseStudySection eyebrow="02 — METHODOLOGY" heading="Human Judgement + AI Acceleration">
+  <ImagePlaceholder
+    title="WORKFLOW DIAGRAM — Images/CS-001/cuddles-ai-workflow-diagram.jpg"
+    caption="3-step workflow: Real-device testing (Human) → UX Knowledge Base scan (AI Agent) → Triage & Figma redesign (Human)"
+    height="280px"
+  />
+
+<ProcessStageGrid
+  heading="4-Stage AI-Augmented Audit Process"
+  subheading="How human UX judgement and AI acceleration worked together across the 2.5-week evaluation."
+  stages={[
+    {
+      stageLabel: "STAGE 01",
+      title: "Real-Device Exploration",
+      description:
+        "Executed all 13 user journeys on physical Android devices (Oppo A57, Samsung Galaxy A53) and emulator, catching subtle interaction friction.",
+      aiDescription:
+        "Structured journey checklists and observation logging templates in Obsidian.",
+    },
+    {
+      stageLabel: "STAGE 02",
+      title: "Heuristic Cross-Referencing",
+      description:
+        "Diagnosed root causes, rated severity (Critical → Low), and filtered out false positives.",
+      aiDescription:
+        "Scanned my UX Knowledge Base to map raw observations to heuristics, cognitive laws, and WCAG 2.2 criteria.",
+    },
+    {
+      stageLabel: "STAGE 03",
+      title: "Triage & Consolidation",
+      description:
+        "Curated the 15 core findings (coded as F-XXX) and prioritised engineering tiers for Clavis Data's roadmap.",
+      aiDescription:
+        "Consolidated 81 raw observations into a structured Findings Triage Inventory.",
+    },
+    {
+      stageLabel: "STAGE 04",
+      title: "Finding Authoring & Flows",
+      description:
+        "Authored severity assessments, confidence ratings, tailored recommendations, and Figma redesign flows.",
+      aiDescription:
+        "Populated structured finding fields (problem summaries, screen locations, and reproduction steps).",
+    },
+  ]}
+/>
+
+  <InfoCard variant="tinted" title="Strengths Worth Highlighting (30 Positive Observations)">
+    <p>
+      Cuddles excelled at 1-tap balance settlement, context-adaptive cardio fields, clear offline workout data persistence, time-of-day meal defaulting, and an empathetic disconnection flow (&ldquo;I am moving to another account&rdquo; vs. &ldquo;We are going our own ways&rdquo; with typed END SHARING confirmation).
+    </p>
+  </InfoCard>
+</CaseStudySection>
+
+<CaseStudySection eyebrow="03 — CURATED BREAKDOWNS" heading="Key Findings & Redesigned Solutions">
+  <BreakdownCard
+    pill="BREAKDOWN 1 • CRITICAL (F-006, F-007)"
+    title="Silent Partner Sync & Missing Consent During Pairing"
+    friction={[
+      'User B was thrown straight to the Dashboard (with Food & Workouts silently Off).',
+      'User A stayed stuck on the invite screen until app restart.',
+    ]}
+    diagnosis={[
+      'Visibility of System Status (H1)',
+      'Feedback (Norman)',
+      'Mental Models',
+      'Change Blindness',
+      'Privacy by Design',
+    ]}
+    fixIntro="Added:"
+    fix={[
+      'A Step 3 Sharing Scope consent screen (noting Expenses are always shared).',
+      'A server-backed Pairing Request / Accept flow.',
+      'A confirmation toast.',
+    ]}
+    beforeVisual={{
+      title: 'BEFORE — cuddles-f006-pairing-before.png',
+      caption: 'User A stuck on invite screen; User B skips sharing consent',
+    }}
+    afterVisual={{
+      title: 'AFTER — cuddles-f006-pairing-after.png',
+      caption: 'Sharing Scope consent step + live Pairing Request / Waiting state',
+    }}
+    flowVisual={{
+      title: 'SUGGESTED WIREFRAMES — cuddles-f006-pairing-flow.png',
+      caption: 'High-fi two-sided pairing flows (Base/Options, Pairing Request, Waiting to Pair, Success toast)',
+    }}
+  />
+
+<BreakdownCard
+  pill="BREAKDOWN 2 • HIGH (F-002, F-004, F-008)"
+  title="Buried Summaries & Recall-Based Filtering in Money"
+  friction={[
+    "Monthly breakdowns were hidden under Tools.",
+    "An oversized By Month / All months card competed with financial data.",
+    'Search required exact local labels ("Food" missed "Makan").',
+  ]}
+  diagnosis={[
+    "Recognition Rather Than Recall (H6)",
+    "Visual Hierarchy",
+    "Consistency & Standards (H4)",
+  ]}
+  fix={[
+    "Surfaced View summary breakdown on the Expenditure card.",
+    "Collapsed the toggle into a compact filter icon with selectable category chips.",
+    "Moved actions into a contextual ⋮ menu.",
+  ]}
+  beforeVisual={{
+    title: "BEFORE — cuddles-money-ia-before.png",
+    caption:
+      "Oversized view toggle, recall-only search, buried Monthly Breakdowns",
+  }}
+  afterVisual={{
+    title: "AFTER — cuddles-money-ia-after.png",
+    caption: "Surfaced summary link, compact filter & ⋮ controls beside Search",
+  }}
+/>
+
+<BreakdownCard
+  pill="BREAKDOWN 3 • SIGNIFIERS & FORMS (F-003, F-005, F-009, F-012, F-014, FX-001)"
+  title="Deceptive Signifiers, Unmarked Fields & Deferred Validation"
+  friction={[
+    'Links ("Set the time", "Pick date") matched static labels.',
+    "Required fields were unmarked.",
+    'Invalid "-" amounts only errored on Save.',
+    "Static bottom sheets showed drag handles.",
+  ]}
+  diagnosis={[
+    "Affordances & Signifiers (Norman)",
+    "Error Prevention (H5)",
+    "WCAG 2.2 (1.4.1, 3.3.1–3.3.3)",
+    "Material Design 3",
+  ]}
+  fix={[
+    "Converted ambiguous links into brand-tinted buttons.",
+    "Enforced inline onBlur validation.",
+    "Standardised * / (Optional) labels.",
+    "Replaced ▼ with a clock icon and aligned sheets to MD3.",
+  ]}
+  beforeVisual={{
+    title: "BEFORE — cuddles-signifiers-before.png",
+    caption:
+      "Interactive links share identical colour and weight with static labels",
+  }}
+  afterVisual={{
+    title: "AFTER — cuddles-signifiers-after.png",
+    caption:
+      "Brand-tinted button affordance, * / (Optional) labels & inline validation",
+  }}
+/>
+
+  <BreakdownCard
+    pill="BREAKDOWN 4 • GYM FLOW (F-011, F-013)"
+    title="Premature Workout Timers & Cluttered Gym Flows"
+    friction={[
+      'Weight training started the timer before choosing an exercise.',
+      'Routines were hidden behind an unlabelled hamburger icon.',
+      'Add and Remove exercise were grouped together.',
+    ]}
+    diagnosis={[
+      'Consistency & Standards (H4)',
+      'User Control & Freedom (H3)',
+      "Jakob's Law",
+      'Match Between System & Real World (H2)',
+    ]}
+    fix={[
+      'Aligned start flows with Play/Pause.',
+      'Separated exercise-scoped actions (⋮) from + Add exercise.',
+      'Added a Show all exercises bar.',
+      'Swapped Finish vs. Return button priority.',
+    ]}
+    beforeVisual={{
+      title: 'BEFORE — cuddles-gym-before.png',
+      caption: 'Hidden hamburger list, top-placed alternative & mixed action scopes',
+    }}
+    afterVisual={{
+      title: 'AFTER — cuddles-gym-after.png',
+      caption: 'Exercise actions moved to ⋮ menu; + Add exercise isolated at bottom',
+    }}
+    flowVisual={{
+      title: 'RECOMMENDED FLOW — cuddles-new-gym-flow.png',
+      caption: "Full-width Show all exercises bar, drag-to-reorder, Complete exercise & Jakob's Law colour-priority swap",
+    }}
+  />
+</CaseStudySection>
+
+<CaseStudySection eyebrow="04 — PRIORITISATION" heading="Engineering Trade-offs & Roadmap">
+  <TwoColumnGrid columns={3}>
+    <TradeoffCard
+      priorityLabel="• Critical"
+      priorityTone="alert"
+      findingId="F-006"
+      title="Real-Time Partner Sync"
+      alternative="Pull-to-refresh link only"
+      recommended="WebSockets/live listeners or server request/accept flow + toast"
+      rationale="Pull-to-refresh alone fails user mental models; polling/accept flow gives immediate feedback with lower backend lift."
+    />
+
+    <TradeoffCard
+      priorityLabel="• Low Effort"
+      priorityTone="positive"
+      findingId="F-012"
+      title="Non-Movable Bottom Sheets"
+      alternative="Implement full swipe-to-dismiss gesture"
+      recommended="Remove drag handle if modal is static"
+      rationale="Per Material Design 3, the drag handle is optional—removing it eliminates a false affordance immediately."
+    />
+
+    <TradeoffCard
+      priorityLabel="• High"
+      priorityTone="alert"
+      findingId="F-010"
+      title="Broken Food Sharing"
+      alternative="Leave Settings toggle live"
+      recommended="Fix partner Food view or hide toggle until ready"
+      rationale="An active toggle with no visible output makes users assume the app is broken."
+    />
+
+  </TwoColumnGrid>
+</CaseStudySection>
+
+<CaseStudySection eyebrow="05 — OUTCOME & REFLECTION" heading="Delivery & What I'd Do Next">
+  <TwoColumnGrid columns={2}>
+    <InfoCard variant="plain" title="Delivery & Client Outcome">
+      <p>
+        • Delivered 30-page UX Expert Evaluation Summary &amp; Recommendations (v1.0, 26 Nov 2026), annotated screenshots, and Figma suggestion flows.
+      </p>
+      <p>
+        • Provided strictly as a flexible reference roadmap; several updates have rolled out since delivery.
+      </p>
+    </InfoCard>
+
+    <InfoCard variant="outline" title="What I'd Do Next">
+      <p>
+        1. Run moderated think-aloud usability testing with real couples to validate real-world habits beyond expert inspection.
+      </p>
+      <p>
+        2. Conduct a dedicated WCAG 2.2 and multi-device/tablet responsiveness pass.
+      </p>
+    </InfoCard>
+  </TwoColumnGrid>
+</CaseStudySection>

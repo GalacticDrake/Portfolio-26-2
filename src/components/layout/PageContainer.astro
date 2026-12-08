@@ -1,0 +1,26 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['page-container', className]}>
+  <slot />
+</div>
+
+<style>
+  .page-container {
+    width: 100%;
+    max-width: calc(var(--container-max) + 2 * var(--spacing-xl));
+    margin-inline: auto;
+    padding-inline: var(--spacing-xl);
+  }
+
+  @media (max-width: 768px) {
+    .page-container {
+      padding-inline: var(--spacing-lg);
+    }
+  }
+</style>

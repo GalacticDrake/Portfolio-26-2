@@ -1,0 +1,345 @@
+---
+theme: cs-002
+title: "Home Assistant Green — Designing Energy Awareness for Smart Homes"
+subtitle: "A 6-month collaboration with the Open Home Foundation (OHF): leading wireframe design across two energy-awareness dashboard concepts and an interactive comparison calendar."
+tags:
+  - "USER RESEARCH"
+  - "PRODUCT DESIGN"
+  - "SMART HOME"
+metadata:
+  - label: "MY OWNERSHIP"
+    value: "Design Lead (Wireframes) · UX Researcher & Tester"
+  - label: "TEAM & TIMELINE"
+    value: "8 researchers · 6 months (Oct 2025 – Mar 2026)"
+  - label: "PARTNER & PLATFORM"
+    value: "Open Home Foundation · Web / Smart Home Dashboard"
+  - label: "TOOLS & AI"
+    value: "Figma, Figma Make (Interactive Calendar), Obsidian"
+heroVisual:
+  title: "HERO VISUAL — Images/CS-002/ha-hero.png"
+  caption: "Home Assistant Green hardware & energy awareness overview (Open Home Foundation)"
+tldr:
+  eyebrow: "AT A GLANCE"
+  heading: "Overview"
+  kpis:
+    - value: "86"
+      label: "Survey Responses"
+    - value: "12"
+      label: "Contextual Inquiries"
+    - value: "2"
+      label: "Usability Rounds (N=5 → N=4)"
+    - value: "8"
+      label: "Researchers (6 Months)"
+  summary:
+    - label: "THE PRODUCT & PARTNER"
+      body: "Collaborated with the Open Home Foundation (OHF) to expand energy-tracking and sustainability awareness for Home Assistant Green."
+    - label: "THE CHALLENGE"
+      body: "Rising energy costs drive solar and heat-pump adoption, yet OHF lacked clarity on how users think about energy savings without overwhelming less technical households."
+    - label: "MY ROLE (8-PERSON TEAM)"
+      body: "Led the design team for wireframe designs (including the interactive calendar in Figma Make), and assisted on surveys, interviews, contextual inquiry, affinity mapping, and documentation."
+    - label: "KEY OUTCOME"
+      body: "Handed over research insights, two dashboard concepts, and an interactive calendar prototype to OHF's design and engineering teams on 30 March 2026."
+---
+
+import CaseStudySection from '../../components/case-study/CaseStudySection.astro';
+import TwoColumnGrid from '../../components/case-study/TwoColumnGrid.astro';
+import InfoCard from '../../components/case-study/InfoCard.astro';
+import ImagePlaceholder from '../../components/common/ImagePlaceholder.astro';
+import ExternalLink from '../../components/common/ExternalLink.astro';
+import MethodologySerpentine from '../../components/case-study/MethodologySerpentine.astro';
+import SurveySynthesisSplit from '../../components/case-study/SurveySynthesisSplit.astro';
+import ConceptShowcaseCard from '../../components/case-study/ConceptShowcaseCard.astro';
+import TradeoffCard from '../../components/case-study/TradeoffCard.astro';
+import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro';
+
+<CaseStudySection eyebrow="01 — DISCOVERY & SYNTHESIS" heading="Understanding Smart-Home Energy Habits">
+  <MethodologySerpentine
+    steps={[
+      {
+        number: '01',
+        title: 'Product exploration',
+        description:
+          'Auto-ethnography workshop and analysis of ~60 Amazon.de reviews to map beginner and expert perceptions.',
+        iconSrc: '/icons/cs-002/step-01.svg',
+        tint: 'light',
+      },
+      {
+        number: '02',
+        title: 'Community survey (N = 86)',
+        description:
+          'Quantified energy motivations (89.5% cost), smart-home setups, and regional sampling bias.',
+        iconSrc: '/icons/cs-002/step-02.svg',
+        tint: 'mid',
+      },
+      {
+        number: '03',
+        title: 'Contextual inquiry (N = 12)',
+        description:
+          'Conducted 12 Contextual Design interviews and remote contextual inquiry into real household energy setups.',
+        iconSrc: '/icons/cs-002/step-03.svg',
+        tint: 'light',
+      },
+      {
+        number: '04',
+        title: 'Affinity & themes',
+        description:
+          'Affinity mapping and reflexive thematic analysis uncovering cost, automation, and impact themes.',
+        iconSrc: '/icons/cs-002/step-04.svg',
+        tint: 'light',
+      },
+      {
+        number: '05',
+        title: 'Wireframes & testing',
+        description:
+          'Two moderated think-aloud iterations (N = 5, N = 4) plus a Figma Make interactive calendar.',
+        iconSrc: '/icons/cs-002/step-05.svg',
+        tint: 'mid',
+      },
+      {
+        number: '06',
+        title: 'OHF roadmap handoff',
+        description:
+          'Presented tested concepts and implementation trade-offs to Open Home Foundation on 30 March 2026.',
+        iconSrc: '/icons/cs-002/step-06.svg',
+        tint: 'dark',
+      },
+    ]}
+  />
+
+  <SurveySynthesisSplit
+    surveyTitle="Exploration & Community Survey (N = 86)"
+    bars={[
+      {
+        label: 'Saving Money',
+        percent: 89.5,
+        valueText: '89.5% (77/86)',
+        barColor: '#007fa8',
+        trackColor: '#edf7fc',
+      },
+      {
+        label: 'Tech Curiosity',
+        percent: 86,
+        valueText: '86% (74/86)',
+        barColor: '#18bcf2',
+        trackColor: '#edf7fc',
+      },
+      {
+        label: 'Environmental Impact',
+        percent: 70.9,
+        valueText: '70.9% (61/86)',
+        barColor: '#0f766e',
+        trackColor: '#e6faf7',
+      },
+    ]}
+    insights={[
+      {
+        title: '96.5% (83/86)',
+        subtitle: 'Use smart plugs or meters',
+        iconSrc: '/icons/cs-002/smart-meter.svg',
+        iconBg: '#edf7fc',
+      },
+      {
+        title: 'Sampling Limitation',
+        subtitle: 'Skewed to North America & Europe',
+        iconSrc: '/icons/cs-002/limitation.svg',
+        iconBg: '#fff1ec',
+      },
+    ]}
+    surveyNote="Process: auto-ethnography workshop + ~60 Amazon.de reviews."
+    themesTitle="Contextual Inquiry & Themes"
+    themes={[
+      {
+        pill: 'Theme 1',
+        pillBg: '#dceef8',
+        pillColor: '#09293b',
+        iconSrc: '/icons/cs-002/theme-1.svg',
+        title: 'Cost > kWh',
+        description: 'Users prioritise € savings over raw kWh.',
+      },
+      {
+        pill: 'Theme 2',
+        pillBg: '#e0f4fc',
+        pillColor: '#007fa8',
+        iconSrc: '/icons/cs-002/theme-2.svg',
+        title: 'Automation',
+        description: 'Automate tracking for daily comfort.',
+      },
+      {
+        pill: 'Theme 3',
+        pillBg: '#e6faf7',
+        pillColor: '#0f766e',
+        iconSrc: '/icons/cs-002/theme-3.svg',
+        title: 'Low Impact',
+        description: 'Keep utility while cutting footprint.',
+      },
+    ]}
+    themesNote="Contextual Design (Beyer & Holtzblatt): 12 remote interviews + contextual inquiry observing physical home setups."
+  />
+</CaseStudySection>
+
+<CaseStudySection eyebrow="02 — CONCEPTS & WIREFRAMES" heading="Translating Research into Dashboard Concepts">
+  <ConceptShowcaseCard
+    pill="CONCEPT 1 • TIME, AUTOMATIONS & EQUIPMENT"
+    pillTone="blue"
+    title="Comparison Dashboard (kWh vs. Cost €)"
+    highlights={[
+      {
+        label: 'FLEXIBLE UNITS',
+        body: 'Toggle between raw kWh and currency cost (€) to serve both power users and cost-focused households.',
+        tone: 'tinted',
+      },
+      {
+        label: 'VISUALISATION MODES',
+        body: 'Switch between Absolute Values, Percentage, and Donut views depending on device count.',
+        tone: 'subtle',
+      },
+      {
+        label: 'OVERUSE HIGHLIGHTING',
+        body: 'Iteration 1 explored Red Zones for drill-down; Iteration 2 replaced them with baseline/target average lines to cut cognitive load.',
+        tone: 'coral',
+      },
+    ]}
+    primaryVisuals={[
+      {
+        title: 'ABSOLUTE VALUE (kWh) — ha-c1-av-kwh.png',
+        caption: 'Most preferred chart for comparing device consumption',
+      },
+      {
+        title: 'COST VIEW (€) — ha-c1-cost-euro.png',
+        caption: 'Directly addresses the finding that users prioritise cost over kWh',
+      },
+    ]}
+    secondaryVisuals={[
+      { title: 'PERCENTAGE — ha-c1-perc-kwh.png' },
+      { title: 'DONUT — ha-c1-donut-kwh.png' },
+      { title: 'RED ZONE (ITER 1) — ha-c1-redzone-iter1.png' },
+    ]}
+  />
+
+  <ConceptShowcaseCard
+    pill="CONCEPT 1A • FLEXIBLE PERIOD SELECTION"
+    pillTone="blue"
+    title="Comparison Calendar"
+    singleVisual={{
+      title: 'INTERACTIVE CALENDAR PROTOTYPE — Figma Make',
+      caption: 'small-jolly-09458580.figma.site — Expanded time-period selector complementing Concept 1 & Concept 2',
+    }}
+  >
+    <p slot="description">
+      Home Assistant lacked a dedicated calendar for flexible time-period comparison; we proposed an expanded calendar selector to complement both dashboards and built an interactive prototype in Figma Make (<ExternalLink href="https://small-jolly-09458580.figma.site">small-jolly-09458580.figma.site</ExternalLink>).
+    </p>
+  </ConceptShowcaseCard>
+
+  <ConceptShowcaseCard
+    pill="CONCEPT 2 • ALGORITHM-BASED FEEDBACK"
+    pillTone="teal"
+    title="Impact Dashboard (Compact vs. Detailed)"
+    description="Designed for less tech-savvy household members who find raw charts intimidating, offering algorithm-based feedback and future predictions across scannable Compact KPIs or plain-language Detailed summaries."
+    primaryVisuals={[
+      {
+        title: 'COMPACT INSIGHT CARDS — ha-c2-impact-compact.png',
+        caption: 'Quick numeric KPIs for energy independence & peak battery usage',
+      },
+      {
+        title: 'DETAILED INSIGHT CARDS — ha-c2-impact-detailed.png',
+        caption: 'Plain-language guidance for less technical household members',
+      },
+    ]}
+  />
+</CaseStudySection>
+
+<CaseStudySection eyebrow="03 — TRADE-OFFS" heading="Key Design Decisions">
+  <TwoColumnGrid columns={3}>
+    <TradeoffCard
+      title="Primary Energy Metric"
+      conceptTag="CONCEPT 1"
+      alternativeLabel="Option A (Avoid):"
+      alternative="kWh-only charts"
+      recommendedLabel="Chosen:"
+      recommended="Toggle between kWh and Cost (€)"
+      rationale="Interviews showed users think in cost savings rather than kWh; supporting both serves beginners and power users."
+    />
+
+    <TradeoffCard
+      title="AI / LLM Decision Support"
+      conceptTag="CONCEPT 1"
+      alternativeLabel="Option A (Avoid):"
+      alternative="Embed LLM assistant for recommendations"
+      recommendedLabel="Chosen:"
+      recommended="Exclude LLM in favour of rule-based insights"
+      rationale="Sending home energy data to external LLMs raised GDPR compliance and privacy concerns—critical for Home Assistant."
+    />
+
+    <TradeoffCard
+      title="Insight Card Density"
+      conceptTag="CONCEPT 2"
+      alternativeLabel="Option A (Avoid):"
+      alternative="Single fixed card format"
+      recommendedLabel="Chosen:"
+      recommended="Compact vs. Detailed style switcher"
+      rationale="Accommodates both number-oriented power users and less technical household members."
+    />
+  </TwoColumnGrid>
+</CaseStudySection>
+
+<CaseStudySection eyebrow="04 — TESTING & HANDOFF" heading="Iterations (N = 5 → N = 4) & OHF Roadmap">
+  <ImagePlaceholder
+    title="USABILITY TESTING — Images/CS-002/ha-usability-testing.png"
+    caption="Round 1 (N=5, greyscale) → Round 2 (N=4, colour + A/B Carousel vs. List) → OHF Handoff (30 Mar 2026)"
+    height="260px"
+  />
+
+  <ProcessStageGrid
+    surfaceTint="tinted"
+    heading="What Changed: Iteration 1 → Iteration 2"
+    subheading="Key refinements validated across two moderated think-aloud testing rounds."
+    stages={[
+      {
+        stageLabel: 'CHANGE 01',
+        title: 'Greyscale → Colour Prototypes',
+        description:
+          'Round 1 greyscale caused users to critique missing colours (including cultural differences: Netherlands vs. China). Adding colour in Round 2 shifted feedback to data logic and value.',
+      },
+      {
+        stageLabel: 'CHANGE 02',
+        title: 'Comparison Line Chart',
+        description:
+          'Removed dense red zones on long ranges to cut cognitive load; added baseline/target average lines, hover summary tooltips, and optional green zones.',
+      },
+      {
+        stageLabel: 'CHANGE 03',
+        title: 'Bar & Donut Charts',
+        description:
+          'Aligned AV & Percentage zero-axes and explicit comparison periods. Validated Absolute Value as most preferred; Donuts were weak for cross-period comparison.',
+      },
+      {
+        stageLabel: 'CHANGE 04',
+        title: 'Impact Cards (A/B Test)',
+        description:
+          'Fixed inconsistent units (% vs. kWh) and robotic copy. In Round 2 A/B testing, Carousel won over Vertical List; key numbers moved to the start of each line.',
+      },
+    ]}
+  />
+</CaseStudySection>
+
+<CaseStudySection eyebrow="05 — OUTCOME & REFLECTION" heading="Delivery & What I'd Do Next">
+  <TwoColumnGrid columns={2}>
+    <InfoCard variant="plain" title="Stakeholder Handoff & Open Items">
+      <p>
+        • Presented final findings and clickable prototypes to OHF on 30 March 2026 to inform their energy-awareness roadmap.
+      </p>
+      <p>
+        • Open complexity: solar surplus selling to grid &amp; dynamic tariff integration.
+      </p>
+    </InfoCard>
+
+    <InfoCard variant="outline" title="What I'd Do Next">
+      <p>
+        1. Recruit a broader, non-power-user and non-Western sample (addressing North America/Europe/male skew).
+      </p>
+      <p>
+        2. Test solar and dynamic-tariff edge cases with real household data.
+      </p>
+    </InfoCard>
+  </TwoColumnGrid>
+</CaseStudySection>

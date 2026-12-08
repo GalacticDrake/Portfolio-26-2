@@ -1,0 +1,200 @@
+---
+import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+
+export interface BreakdownVisual {
+  title: string;
+  caption: string;
+  imageSrc?: string;
+}
+
+interface Props {
+  pill: string;
+  title: string;
+  friction: string[];
+  diagnosisIntro?: string;
+  diagnosis: string[];
+  fixIntro?: string;
+  fix: string[];
+  beforeVisual: BreakdownVisual;
+  afterVisual: BreakdownVisual;
+  flowVisual?: BreakdownVisual;
+}
+
+const {
+  pill,
+  title,
+  friction,
+  diagnosisIntro = 'Violated:',
+  diagnosis,
+  fixIntro = 'Updated:',
+  fix,
+  beforeVisual,
+  afterVisual,
+  flowVisual,
+} = Astro.props;
+---
+
+<article class="cs-breakdown">
+  <span class="cs-breakdown__pill">{pill}</span>
+  <h3 class="cs-breakdown__title">{title}</h3>
+
+  <div class="cs-breakdown__cols">
+    <div class="cs-breakdown__col">
+      <p class="cs-breakdown__col-label">THE FRICTION (BEFORE)</p>
+      <ul class="cs-breakdown__list">
+        {friction.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    <div class="cs-breakdown__col">
+      <p class="cs-breakdown__col-label">UX DIAGNOSIS</p>
+      <div class="cs-breakdown__col-body">
+        <p>{diagnosisIntro}</p>
+        <ul class="cs-breakdown__list">
+          {diagnosis.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="cs-breakdown__col">
+      <p class="cs-breakdown__col-label">THE FIX (AFTER)</p>
+      <div class="cs-breakdown__col-body">
+        <p>{fixIntro}</p>
+        <ul class="cs-breakdown__list">
+          {fix.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-breakdown__pair">
+    <ImagePlaceholder
+      title={beforeVisual.title}
+      caption={beforeVisual.caption}
+      imageSrc={beforeVisual.imageSrc}
+      height="360px"
+    />
+    <ImagePlaceholder
+      title={afterVisual.title}
+      caption={afterVisual.caption}
+      imageSrc={afterVisual.imageSrc}
+      height="360px"
+    />
+  </div>
+
+  {
+    flowVisual && (
+      <ImagePlaceholder
+        title={flowVisual.title}
+        caption={flowVisual.caption}
+        imageSrc={flowVisual.imageSrc}
+        height="300px"
+      />
+    )
+  }
+</article>
+
+<style>
+  .cs-breakdown {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 32px;
+    padding: var(--spacing-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xl);
+  }
+
+  .cs-breakdown__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--spacing-xs) 14px;
+    border-radius: var(--radius-full);
+    background-color: var(--cs-surface-warm, var(--surface-card));
+    color: var(--cs-status-alert, var(--accent-deep));
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 0.96px;
+    text-transform: uppercase;
+  }
+
+  .cs-breakdown__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 34px;
+    color: var(--ink-primary);
+  }
+
+  .cs-breakdown__cols {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  .cs-breakdown__col {
+    padding: var(--spacing-base);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .cs-breakdown__col-label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.88px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .cs-breakdown__col-body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--ink-primary);
+  }
+
+  .cs-breakdown__list {
+    margin: 0;
+    padding-left: 20px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--ink-primary);
+  }
+
+  .cs-breakdown__pair {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  @media (max-width: 960px) {
+    .cs-breakdown__cols,
+    .cs-breakdown__pair {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cs-breakdown {
+      padding: var(--spacing-xl);
+      border-radius: 24px;
+    }
+
+    .cs-breakdown__title {
+      font-size: 24px;
+      line-height: 30px;
+    }
+  }
+</style>

@@ -1,0 +1,222 @@
+---
+import type { CaseStudySummary } from '../../data/home';
+import TagPill from '../common/TagPill.astro';
+import Button from '../common/Button.astro';
+import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+
+interface Props {
+  study: CaseStudySummary;
+}
+
+const { study } = Astro.props;
+---
+
+<article class="case-card">
+  <div class="case-card__copy">
+    <div class="case-card__narrative">
+      <p class="case-card__overline">{study.overline}</p>
+      <h3 class="case-card__title">{study.title}</h3>
+
+      <div class="case-card__tags">
+        {study.tags.map((tag) => <TagPill label={tag} variant="accent" />)}
+      </div>
+
+      <p class="case-card__summary">{study.summary}</p>
+    </div>
+
+    {
+      study.metrics && study.metrics.length > 0 && (
+        <div class="case-card__metrics">
+          <div class="case-card__metrics-divider" aria-hidden="true" />
+          <div class="case-card__metrics-row">
+            {study.metrics.map((metric) => (
+              <div class="case-card__metric">
+                <p class="case-card__metric-value">{metric.value}</p>
+                <p class="case-card__metric-label">{metric.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    <div class="case-card__cta">
+      <Button
+        variant="primary"
+        size="regular"
+        label="VIEW CASE STUDY"
+        href={`/case-studies/${study.slug}`}
+        class="case-card__btn"
+      />
+    </div>
+  </div>
+
+  <div class="case-card__visual">
+    <ImagePlaceholder
+      title={study.imageSizeLabel}
+      caption={study.imageCaption}
+      imageSrc={study.imageSrc}
+    />
+  </div>
+</article>
+
+<style>
+  .case-card {
+    width: 100%;
+    background-color: var(--surface-card);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-4xl);
+    display: grid;
+    grid-template-columns: minmax(0, 462px) minmax(0, 560px);
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-6xl);
+  }
+
+  .case-card__copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+    min-width: 0;
+  }
+
+  .case-card__narrative {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-base);
+  }
+
+  .case-card__overline {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .case-card__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 46px;
+    color: var(--ink-primary);
+  }
+
+  .case-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .case-card__summary {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--ink-body);
+  }
+
+  .case-card__metrics {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .case-card__metrics-divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--divider-subtle);
+  }
+
+  .case-card__metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-base);
+  }
+
+  .case-card__metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .case-card__metric-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 34px;
+    color: var(--ink-metric);
+  }
+
+  .case-card__metric-label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .case-card__cta {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .case-card__visual {
+    min-width: 0;
+  }
+
+  @media (max-width: 960px) {
+    .case-card {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 20px;
+      padding: var(--spacing-xl) var(--spacing-lg);
+      border-radius: 28px;
+    }
+
+    .case-card__copy {
+      gap: 14px;
+    }
+
+    .case-card__overline {
+      font-size: 13px;
+    }
+
+    .case-card__title {
+      font-size: 28px;
+      line-height: 34px;
+    }
+
+    .case-card__summary {
+      font-size: 14px;
+      line-height: 24px;
+    }
+
+    .case-card__metrics {
+      gap: var(--spacing-base);
+    }
+
+    .case-card__metrics-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-sm) var(--spacing-base);
+    }
+
+    .case-card__metric-value {
+      font-size: 24px;
+      line-height: 30px;
+    }
+
+    .case-card__metric-label {
+      font-size: 13px;
+    }
+
+    .case-card__cta :global(.case-card__btn) {
+      width: 100%;
+    }
+  }
+</style>

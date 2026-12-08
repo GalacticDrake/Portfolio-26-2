@@ -1,0 +1,170 @@
+---
+import PageContainer from './PageContainer.astro';
+import { siteConfig } from '../../data/home';
+---
+
+<footer class="site-footer">
+  <PageContainer class="site-footer__inner">
+    <div class="site-footer__brand">
+      <p class="site-footer__name">{siteConfig.brandName}</p>
+      <p class="site-footer__tagline">{siteConfig.footerTagline}</p>
+    </div>
+
+    <div class="site-footer__divider" aria-hidden="true"></div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright">{siteConfig.copyright}</p>
+
+      <div class="site-footer__socials">
+        {
+          siteConfig.contactLinks.map((item) => (
+            <a
+              href={item.href}
+              class="site-footer__icon-link"
+              aria-label={item.icon === 'mail' ? 'Send email' : 'Visit LinkedIn profile'}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+            >
+              <img
+                src={
+                  item.icon === 'mail'
+                    ? '/icons/mail-footer.svg'
+                    : '/icons/linkedin-footer.svg'
+                }
+                alt=""
+                width="24"
+                height="24"
+                aria-hidden="true"
+              />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </PageContainer>
+</footer>
+
+<style>
+  .site-footer {
+    width: 100%;
+    background-color: var(--footer-bg);
+    border-radius: var(--radius-footer) var(--radius-footer) 0 0;
+    padding-top: var(--spacing-5xl);
+    padding-bottom: var(--spacing-2xl);
+    color: var(--ink-on-accent);
+  }
+
+  .site-footer :global(.site-footer__inner) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+  }
+
+  .site-footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+
+  .site-footer__name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 26px;
+    color: var(--ink-on-accent);
+  }
+
+  .site-footer__tagline {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--footer-link-muted);
+  }
+
+  .site-footer__divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--footer-divider);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-base);
+  }
+
+  .site-footer__copyright {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--footer-link-muted);
+  }
+
+  .site-footer__socials {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+
+  .site-footer__icon-link {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    border: var(--stroke-thin) solid var(--footer-icon-border, var(--footer-divider));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .site-footer__icon-link:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.65);
+    transform: translateY(-1px);
+  }
+
+  .site-footer__icon-link:active {
+    transform: translateY(0);
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .site-footer__icon-link:focus-visible {
+    outline: 2px solid var(--ink-on-accent);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .site-footer {
+      border-radius: 28px 28px 0 0;
+      padding-top: var(--spacing-3xl);
+      padding-bottom: var(--spacing-2xl);
+    }
+
+    .site-footer :global(.site-footer__inner) {
+      gap: var(--spacing-lg);
+    }
+
+    .site-footer__name {
+      font-size: 20px;
+    }
+
+    .site-footer__tagline {
+      font-size: 10px;
+    }
+
+    .site-footer__copyright {
+      font-size: 13px;
+    }
+  }
+</style>

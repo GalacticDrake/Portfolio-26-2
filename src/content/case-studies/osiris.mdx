@@ -1,0 +1,216 @@
+---
+theme: dc-001
+title: "Protothon 2026 — Osiris Enterprise Inventory Management System"
+subtitle: "Refining AI-generated layouts, natively designing the Osiris AI assistant, and wiring an 18-screen enterprise inventory prototype in a 28-hour online UX hackathon."
+tags:
+  - "3RD PRIZE — ENTERPRISE TRACK"
+  - "DESIGN CHALLENGE"
+  - "AI-AUGMENTED SPRINT"
+metadata:
+  - label: "MY OWNERSHIP"
+    value: "UI Designer (Figma Refinement, Native AI Flows & Prototype Wiring)"
+  - label: "TEAM & TIMELINE"
+    value: "3 designers (Team Pixlay) · ~28-hour hackathon (2–3 May 2026)"
+  - label: "AWARD & PLATFORM"
+    value: "3rd Prize (Enterprise Track) · Desktop Web App (Enterprise SaaS)"
+  - label: "TOOLS & AI"
+    value: "Figma, Google Stitch (initial UI generation), Obsidian"
+heroVisual:
+  title: "HERO VISUAL PLACEHOLDER (1200 × 460)"
+  caption: "Osiris Enterprise IMS — Clickable 18-Screen Figma Prototype & Osiris AI Screens"
+tldr:
+  eyebrow: "AT A GLANCE"
+  heading: "Overview"
+  kpis:
+    - value: "3rd"
+      label: "Prize (Enterprise Track)"
+    - value: "18"
+      label: "Wired Prototype Screens"
+    - value: "7"
+      label: "Functional Sections"
+    - value: "~28h"
+      label: "Hackathon Sprint"
+  summary:
+    - label: "THE CHALLENGE"
+      body: "Competed in Protothon 2026 (DubsTech & Design Buddies' ~28-hour online UX hackathon) under the Enterprise Track, designing a desktop operations tool for large organisations."
+    - label: "THE PROBLEM"
+      body: "How might we design an equipment Inventory Management System (Osiris) that integrates rapid barcode/QR check-in and check-out with clear custodian tracking and incident reporting?"
+    - label: "MY ROLE (TEAM PIXLAY, 3 DESIGNERS)"
+      body: "Owned Figma refinement (resizing layouts and rewriting nonsensical AI-generated copy), end-to-end prototype wiring (18 screens across 7 sections), and natively designing Osiris AI."
+    - label: "KEY OUTCOME"
+      body: "Awarded 3rd Prize (Enterprise Track)—delivering a clickable 18-screen Figma prototype and walkthrough slide deck within 28 hours."
+---
+
+import CaseStudySection from "../../components/case-study/CaseStudySection.astro";
+import TwoColumnGrid from "../../components/case-study/TwoColumnGrid.astro";
+import InfoCard from "../../components/case-study/InfoCard.astro";
+import ImagePlaceholder from "../../components/common/ImagePlaceholder.astro";
+import ContextRequirementsSplit from "../../components/case-study/ContextRequirementsSplit.astro";
+import ProcessStageGrid from "../../components/case-study/ProcessStageGrid.astro";
+import ModuleCard from "../../components/case-study/ModuleCard.astro";
+import ConceptShowcaseCard from "../../components/case-study/ConceptShowcaseCard.astro";
+import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
+
+<CaseStudySection eyebrow="01 — CONTEXT & SPRINT PROCESS" heading="Hybrid AI-Assisted + Manual Craft Workflow">
+  <ContextRequirementsSplit
+    reqTitle="Core System Requirements"
+    requirements={[
+      {
+        pill: 'Req 1',
+        pillBg: '#dbeafe',
+        pillColor: '#1d4ed8',
+        iconSrc: '/icons/dc-001/req-1.svg',
+        title: 'Scan Check-In',
+        description: 'Single & batch QR/barcode scan flows.',
+      },
+      {
+        pill: 'Req 2',
+        pillBg: '#e0e7ff',
+        pillColor: '#1d4ed8',
+        iconSrc: '/icons/dc-001/req-2.svg',
+        title: 'Custodian Log',
+        description: 'Live asset holder, due dates & history.',
+      },
+      {
+        pill: 'Req 3',
+        pillBg: '#fff3ec',
+        pillColor: '#b4430e',
+        iconSrc: '/icons/dc-001/req-3.svg',
+        title: 'Incident Control',
+        description: 'Report damaged, lost or overdue gear.',
+      },
+    ]}
+    ownershipTitle="Role Distribution"
+    ownerships={[
+      {
+        pill: 'MY ROLE',
+        pillBg: '#dbeafe',
+        pillColor: '#1d4ed8',
+        iconSrc: '/icons/dc-001/role-me.svg',
+        bullets: [
+          'Figma layout & copy clean-up',
+          'Native Osiris AI screens',
+          '18-screen prototype wiring',
+        ],
+      },
+      {
+        pill: 'ASSISTED ROLE',
+        pillBg: '#f1f5f9',
+        pillColor: '#475569',
+        iconSrc: '/icons/dc-001/role-team.svg',
+        muted: true,
+        bullets: [
+          'Initial UI prompting in Google Stitch',
+          'Final walkthrough pitch slide deck',
+        ],
+      },
+    ]}
+  />
+
+<ImagePlaceholder
+  title="SPRINT PROCESS DIAGRAM — Images/DC-001/osiris-design-process.png"
+  caption="28-hour sprint: Requirement alignment → Google Stitch wireframing → Figma refinement & native Osiris AI → 18-screen wiring"
+  height="260px"
+/>
+
+  <ProcessStageGrid
+    heading="28-Hour AI-Augmented Sprint Breakdown"
+    subheading="Balancing rapid AI generation in Google Stitch with manual Figma refinement and native interaction design."
+    stages={[
+      {
+        stageLabel: 'STAGE 01',
+        title: 'Discovery & Design Direction',
+        description:
+          'Gathered and reviewed hackathon requirements, aligned on Enterprise IMS scope, and defined brand colours and visual direction.',
+      },
+      {
+        stageLabel: 'STAGE 02',
+        title: 'Rapid AI Wireframing (Google Stitch)',
+        description:
+          'Teammates used Google Stitch to quickly draft initial Enterprise IMS wireframes, dashboards, and form layouts from structured prompts.',
+      },
+      {
+        stageLabel: 'STAGE 03',
+        title: 'Figma Refinement & Native Osiris AI',
+        description:
+          'Resized mismatched AI layouts, rewrote unclear placeholder copy, unified the navigation shell, and natively designed Osiris AI when Stitch credits ran low.',
+      },
+      {
+        stageLabel: 'STAGE 04',
+        title: '18-Screen Prototype Wiring & Pitch',
+        description:
+          'Connected 18 screens across 7 functional groups into an interactive prototype paired with the walkthrough deck.',
+      },
+    ]}
+  />
+</CaseStudySection>
+
+<CaseStudySection eyebrow="02 — KEY SCREENS & FLOWS" heading="Five Core Modules Across 18 Screens">
+  <TwoColumnGrid columns={2}>
+    <ModuleCard
+      moduleLabel="MODULE 01"
+      title="Admin Overview & Priority Alerts"
+      description="Display operational KPIs (Total Assets, In Use, Under Maintenance, Overdue) alongside an expandable events drawer so operators can act immediately (Notify, Log Return, Onboard)."
+      visualTitle="PROTOTYPE SCREEN — Admin Overview & Events Drawer"
+    />
+
+    <ModuleCard
+      moduleLabel="MODULE 02"
+      title="Live Processing (Single & Batch Scan)"
+      description="Dedicated scan-first workflow with a Single / Batch toggle, an Item Not Found recovery state (Add to Inventory), and a three-part checkout builder (Active Scan Cart → Recipient Auth → Session Terms)."
+      visualTitle="PROTOTYPE SCREEN — Single / Batch Scan & Checkout Builder"
+    />
+
+    <ModuleCard
+      moduleLabel="MODULE 03"
+      title="Asset Catalogue & Table Processing"
+      description="Filterable equipment table paired with a detailed Asset Description view (integrity status, Message Custodian / Log Return / Log Damage, chronological Custody Timeline) and multi-select processing."
+      visualTitle="PROTOTYPE SCREEN — 320-Item Catalogue & Custody Timeline"
+    />
+
+    <ModuleCard
+      moduleLabel="MODULE 04"
+      title="Custodian Registry & Incident Control"
+      description="Searchable personnel directory with assigned item counts and per-user Custody History modal, plus a guided 3-step Incident Control report (01 Asset Identification, 02 Severity, 03 Incident Log)."
+      visualTitle="PROTOTYPE SCREEN — Custodian Registry & 3-Step Incident Flow"
+    />
+
+  </TwoColumnGrid>
+
+  <ConceptShowcaseCard
+    pill="MODULE 05 • NATIVE FIGMA CONCEPT"
+    pillTone="orange"
+    title="Osiris AI (Beta) — Floating Assistant"
+    description="A feature built natively in Figma (Google Stitch credits ran low) to offer a speedier and more efficient alternative over tedious data entry: operators can upload a QR code photo + prompt to onboard an item, or drop a stock.csv file to generate editable batch cards (Confirm / Cancel)."
+    singleVisual={{
+      title: 'NATIVE FIGMA CONCEPT — Osiris AI (Beta)',
+      caption: 'QR photo + prompt onboarding & stock.csv batch card generation',
+    }}
+  />
+</CaseStudySection>
+
+<CaseStudySection eyebrow="03 — REFLECTION" heading="What I'd Improve in a Post-Hackathon Pass">
+  <TwoColumnGrid columns={3}>
+    <TradeoffCard
+      title="Fix Desktop Scale & Density"
+      description="Many cards, tables, and type sizes are oversized for a desktop-only viewport, reducing information density for enterprise operators."
+      calloutLabel="NEXT STEP"
+      rationale="Tighten table row heights, card padding, and typographic scale for high-density workflows."
+    />
+
+    <TradeoffCard
+      title="Clarify Overlapping Labels"
+      description='AI-generated terminology left ambiguous labels (e.g., "Live Processing" vs. the separate "Asset Processing" tab) that are not immediately self-explanatory.'
+      calloutLabel="NEXT STEP"
+      rationale='Rename "Live Processing" and "Asset Processing" into clearer, task-based labels like "Scan Check-In / Out" and "Bulk Assignment".'
+    />
+
+    <TradeoffCard
+      title="Test Key Flows with Real Users"
+      description="A 28-hour sprint left end-to-end asset creation and batch check-in/check-out flows unverified with real enterprise users."
+      calloutLabel="NEXT STEP"
+      rationale="Audit and test core flows with real inventory operators to remove redundant steps."
+    />
+
+  </TwoColumnGrid>
+</CaseStudySection>

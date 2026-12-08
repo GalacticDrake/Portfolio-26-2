@@ -1,0 +1,67 @@
+---
+interface Props {
+  label: string;
+  variant?: 'neutral' | 'hero';
+  showIcon?: boolean;
+  class?: string;
+}
+
+const {
+  label,
+  variant = 'neutral',
+  showIcon = true,
+  class: className = '',
+} = Astro.props;
+---
+
+<span class:list={['eyebrow-pill', `eyebrow-pill--${variant}`, className]}>
+  {
+    showIcon && (
+      <slot name="icon">
+        <svg
+          class="eyebrow-pill__icon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+        </svg>
+      </slot>
+    )
+  }
+  <span class="type-label-eyebrow">{label}</span>
+</span>
+
+<style>
+  .eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-pill-eyebrow);
+    white-space: nowrap;
+  }
+
+  .eyebrow-pill--neutral {
+    background-color: var(--surface-pill-neutral);
+    color: var(--ink-primary);
+    backdrop-filter: var(--blur-eyebrow-pill);
+  }
+
+  .eyebrow-pill--hero {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-medium) solid var(--divider-subtle);
+    color: var(--accent-deep);
+  }
+
+  .eyebrow-pill__icon {
+    flex-shrink: 0;
+  }
+</style>

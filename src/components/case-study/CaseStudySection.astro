@@ -1,0 +1,32 @@
+---
+import CaseStudySectionHeader from './CaseStudySectionHeader.astro';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  class?: string;
+}
+
+const { eyebrow, heading, class: className = '' } = Astro.props;
+---
+
+<section class:list={['cs-section', className]}>
+  <CaseStudySectionHeader eyebrow={eyebrow} heading={heading} />
+  <div class="cs-section__body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .cs-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .cs-section__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+</style>

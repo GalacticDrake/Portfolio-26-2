@@ -1,0 +1,94 @@
+---
+import type { StrengthItem } from '../../data/home';
+
+interface Props {
+  item: StrengthItem;
+}
+
+const { item } = Astro.props;
+---
+
+<article class="strength-card">
+  <div class="strength-card__icon-box" aria-hidden="true">
+    <img src={item.iconSrc} alt="" width="32" height="32" class="strength-card__icon" />
+  </div>
+  <div class="strength-card__body">
+    <h3 class="strength-card__title">{item.title}</h3>
+    <p class="strength-card__desc">{item.description}</p>
+  </div>
+</article>
+
+<style>
+  .strength-card {
+    background-color: var(--surface-card);
+    border: var(--stroke-thin) solid var(--divider-subtle);
+    border-radius: var(--radius-lg);
+    min-height: 140px;
+    padding: var(--spacing-lg);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-base);
+  }
+
+  .strength-card__icon-box {
+    width: 56px;
+    height: 88px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .strength-card__icon {
+    width: 32px;
+    height: 32px;
+    display: block;
+  }
+
+  .strength-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+    min-width: 0;
+  }
+
+  .strength-card__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--ink-primary);
+  }
+
+  .strength-card__desc {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--ink-body);
+  }
+
+  @media (max-width: 768px) {
+    .strength-card {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-xl);
+    }
+
+    .strength-card__icon-box {
+      height: 56px;
+    }
+
+    .strength-card__title {
+      font-size: 18px;
+    }
+
+    .strength-card__desc {
+      font-size: 13px;
+    }
+  }
+</style>

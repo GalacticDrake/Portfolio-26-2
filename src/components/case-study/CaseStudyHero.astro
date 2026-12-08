@@ -1,0 +1,160 @@
+---
+import PageContainer from '../layout/PageContainer.astro';
+import MetadataStrip from './MetadataStrip.astro';
+import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  tags: string[];
+  metadata: { label: string; value: string }[];
+  heroVisual: {
+    title: string;
+    caption: string;
+    imageSrc?: string;
+  };
+}
+
+const { title, subtitle, tags, metadata, heroVisual } = Astro.props;
+---
+
+<section class="cs-hero">
+  <PageContainer class="cs-hero__inner">
+    <a href="/" class="cs-hero__back">← Back to Portfolio</a>
+
+    <div class="cs-hero__title-block">
+      <div class="cs-hero__tags">
+        {
+          tags.map((tag, index) => (
+            <span class:list={['cs-hero__pill', index === 0 ? 'cs-hero__pill--accent' : 'cs-hero__pill--neutral']}>
+              {tag}
+            </span>
+          ))
+        }
+      </div>
+
+      <h1 class="cs-hero__title">{title}</h1>
+      <p class="cs-hero__subtitle">{subtitle}</p>
+    </div>
+
+    <MetadataStrip items={metadata} />
+
+    <ImagePlaceholder
+      title={heroVisual.title}
+      caption={heroVisual.caption}
+      imageSrc={heroVisual.imageSrc}
+      class="cs-hero__visual"
+    />
+  </PageContainer>
+</section>
+
+<style>
+  .cs-hero {
+    padding-top: 56px;
+    padding-bottom: 64px;
+    background-color: var(--cs-hero-bg, transparent);
+  }
+
+  .cs-hero :global(.cs-hero__inner) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .cs-hero__back {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--accent-deep);
+    transition: color 150ms ease;
+  }
+
+  .cs-hero__back:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .cs-hero__title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .cs-hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cs-hero__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--spacing-xs) 14px;
+    border-radius: var(--radius-full);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 0.96px;
+    text-transform: uppercase;
+  }
+
+  .cs-hero__pill--accent {
+    background-color: var(--cs-hero-pill-bg, var(--surface-card));
+    border: var(--stroke-thin) solid var(--cs-hero-pill-border, transparent);
+    color: var(--cs-hero-pill-ink, var(--accent-deep));
+  }
+
+  .cs-hero__pill--neutral {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    color: var(--ink-muted);
+  }
+
+  .cs-hero__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 60px;
+    color: var(--ink-primary);
+  }
+
+  .cs-hero__subtitle {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 30px;
+    color: var(--ink-muted);
+    max-width: 900px;
+  }
+
+  .cs-hero :global(.cs-hero__visual) {
+    height: 480px;
+    border-radius: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .cs-hero {
+      padding-top: var(--spacing-2xl);
+      padding-bottom: var(--spacing-3xl);
+    }
+
+    .cs-hero__title {
+      font-size: 32px;
+      line-height: 38px;
+    }
+
+    .cs-hero__subtitle {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .cs-hero :global(.cs-hero__visual) {
+      height: 240px;
+    }
+  }
+</style>

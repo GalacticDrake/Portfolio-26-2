@@ -1,0 +1,199 @@
+---
+interface Props {
+  priorityLabel?: string;
+  priorityTone?: 'alert' | 'positive';
+  findingId?: string;
+  conceptTag?: string;
+  title: string;
+  description?: string;
+  alternativeLabel?: string;
+  alternative?: string;
+  recommendedLabel?: string;
+  recommended?: string;
+  calloutLabel?: string;
+  rationale: string;
+}
+
+const {
+  priorityLabel,
+  priorityTone = 'alert',
+  findingId,
+  conceptTag,
+  title,
+  description,
+  alternativeLabel = 'Alternative:',
+  alternative,
+  recommendedLabel = 'Recommended:',
+  recommended,
+  calloutLabel = 'RATIONALE',
+  rationale,
+} = Astro.props;
+---
+
+<article class="cs-tradeoff">
+  {
+    priorityLabel && (
+      <div class="cs-tradeoff__meta">
+        <span class:list={['cs-tradeoff__badge', `cs-tradeoff__badge--${priorityTone}`]}>
+          {priorityLabel}
+        </span>
+        {findingId && <span class="cs-tradeoff__id">{findingId}</span>}
+      </div>
+    )
+  }
+
+  <div class="cs-tradeoff__body">
+    <div class="cs-tradeoff__title-row">
+      <h3 class="cs-tradeoff__title">{title}</h3>
+      {conceptTag && <span class="cs-tradeoff__concept">{conceptTag}</span>}
+    </div>
+    {description && <p class="cs-tradeoff__alt">{description}</p>}
+    {
+      alternative && (
+        <p class="cs-tradeoff__alt">
+          <strong>{alternativeLabel}</strong> {alternative}
+        </p>
+      )
+    }
+    {
+      recommended && (
+        <p class="cs-tradeoff__rec">
+          <strong>{recommendedLabel}</strong> {recommended}
+        </p>
+      )
+    }
+  </div>
+
+  <div class="cs-tradeoff__rationale">
+    <p class="cs-tradeoff__rationale-label">{calloutLabel}</p>
+    <p class="cs-tradeoff__rationale-text">{rationale}</p>
+  </div>
+</article>
+
+<style>
+  .cs-tradeoff {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-base);
+  }
+
+  .cs-tradeoff__title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+  }
+
+  .cs-tradeoff__concept {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    color: var(--accent-deep);
+    white-space: nowrap;
+  }
+
+  .cs-tradeoff__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+  }
+
+  .cs-tradeoff__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .cs-tradeoff__badge--alert {
+    background-color: var(--cs-status-alert-bg, #f2e2da);
+    color: var(--cs-status-alert-ink, #9e4f40);
+  }
+
+  .cs-tradeoff__badge--positive {
+    background-color: var(--surface-card);
+    color: var(--accent-deep);
+  }
+
+  .cs-tradeoff__id {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    color: var(--ink-muted);
+  }
+
+  .cs-tradeoff__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    flex: 1;
+  }
+
+  .cs-tradeoff__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 26px;
+    color: var(--ink-primary);
+  }
+
+  :global([data-theme='dc-001']) .cs-tradeoff__title {
+    font-weight: 500;
+  }
+
+  .cs-tradeoff__alt {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-muted);
+  }
+
+  .cs-tradeoff__rec {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--cs-status-success-ink, var(--accent-deep));
+  }
+
+  .cs-tradeoff__rationale {
+    background-color: var(--cs-surface-callout, var(--surface-card));
+    border-radius: 12px;
+    padding: var(--spacing-base);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .cs-tradeoff__rationale-label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--cs-status-success-ink, var(--accent-deep));
+  }
+
+  .cs-tradeoff__rationale-text {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-primary);
+  }
+</style>

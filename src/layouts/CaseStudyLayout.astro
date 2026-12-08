@@ -1,0 +1,79 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageContainer from '../components/layout/PageContainer.astro';
+import Footer from '../components/layout/Footer.astro';
+import CaseStudyHero from '../components/case-study/CaseStudyHero.astro';
+import TldrScopeSection from '../components/case-study/TldrScopeSection.astro';
+
+interface Props {
+  frontmatter: {
+    theme: 'cs-001' | 'cs-002' | 'dc-001';
+    title: string;
+    subtitle: string;
+    tags: string[];
+    metadata: { label: string; value: string }[];
+    heroVisual: {
+      title: string;
+      caption: string;
+      imageSrc?: string;
+    };
+    tldr: {
+      eyebrow: string;
+      heading: string;
+      kpis: { value: string; label: string }[];
+      summary: { label: string; body: string }[];
+    };
+  };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={`${frontmatter.title} — Laffey`} description={frontmatter.subtitle} theme={frontmatter.theme}>
+  <main class="cs-page">
+    <CaseStudyHero
+      title={frontmatter.title}
+      subtitle={frontmatter.subtitle}
+      tags={frontmatter.tags}
+      metadata={frontmatter.metadata}
+      heroVisual={frontmatter.heroVisual}
+    />
+
+    <PageContainer class="cs-page__body">
+      <TldrScopeSection
+        eyebrow={frontmatter.tldr.eyebrow}
+        heading={frontmatter.tldr.heading}
+        kpis={frontmatter.tldr.kpis}
+        summary={frontmatter.tldr.summary}
+      />
+
+      <slot />
+    </PageContainer>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .cs-page {
+    padding-bottom: 80px;
+  }
+
+  .cs-page :global(.cs-page__body) {
+    padding-top: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+  }
+
+  @media (max-width: 768px) {
+    .cs-page {
+      padding-bottom: var(--spacing-5xl);
+    }
+
+    .cs-page :global(.cs-page__body) {
+      padding-top: var(--spacing-4xl);
+      gap: var(--spacing-4xl);
+    }
+  }
+</style>

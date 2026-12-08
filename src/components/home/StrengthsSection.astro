@@ -1,0 +1,63 @@
+---
+import PageContainer from '../layout/PageContainer.astro';
+import SectionHeader from '../common/SectionHeader.astro';
+import StrengthCard from './StrengthCard.astro';
+import { strengthsSectionData } from '../../data/home';
+---
+
+<section class="strengths" id="strengths">
+  <PageContainer class="strengths__inner">
+    <SectionHeader
+      eyebrow={strengthsSectionData.eyebrow}
+      heading={strengthsSectionData.heading}
+      icon="star"
+    />
+
+    <div class="strengths__grid">
+      {strengthsSectionData.items.map((item) => <StrengthCard item={item} />)}
+    </div>
+  </PageContainer>
+</section>
+
+<style>
+  .strengths {
+    padding-top: var(--spacing-3xl);
+    padding-bottom: var(--spacing-section);
+  }
+
+  .strengths :global(.strengths__inner) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-4xl);
+  }
+
+  .strengths__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  @media (max-width: 1024px) {
+    .strengths__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .strengths {
+      padding-top: var(--spacing-xl);
+      padding-bottom: var(--spacing-4xl);
+    }
+
+    .strengths :global(.strengths__inner) {
+      gap: 28px;
+    }
+
+    .strengths__grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+</style>

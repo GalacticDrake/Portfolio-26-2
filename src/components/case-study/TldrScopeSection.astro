@@ -1,0 +1,128 @@
+---
+import CaseStudySectionHeader from './CaseStudySectionHeader.astro';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  kpis: { value: string; label: string }[];
+  summary: { label: string; body: string }[];
+}
+
+const { eyebrow, heading, kpis, summary } = Astro.props;
+---
+
+<section class="cs-tldr">
+  <CaseStudySectionHeader eyebrow={eyebrow} heading={heading} />
+
+  <div class="cs-tldr__kpis">
+    {
+      kpis.map((kpi) => (
+        <div class="cs-tldr__kpi-card">
+          <p class="cs-tldr__kpi-value">{kpi.value}</p>
+          <p class="cs-tldr__kpi-label">{kpi.label}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="cs-tldr__summary">
+    {
+      summary.map((item) => (
+        <div class="cs-tldr__summary-item">
+          <p class="cs-tldr__summary-label">{item.label}</p>
+          <p class="cs-tldr__summary-body">{item.body}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .cs-tldr {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .cs-tldr__kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  .cs-tldr__kpi-card {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+  }
+
+  .cs-tldr__kpi-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 42px;
+    color: var(--accent-deep);
+  }
+
+  .cs-tldr__kpi-label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-muted);
+  }
+
+  .cs-tldr__summary {
+    background-color: var(--surface-card);
+    border-radius: 28px;
+    padding: var(--spacing-2xl);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-2xl);
+  }
+
+  .cs-tldr__summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .cs-tldr__summary-label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 0.96px;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+
+  .cs-tldr__summary-body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-primary);
+  }
+
+  :global([data-theme='cs-002']) .cs-tldr__summary-body,
+  :global([data-theme='dc-001']) .cs-tldr__summary-body {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  @media (max-width: 960px) {
+    .cs-tldr__kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cs-tldr__summary {
+      grid-template-columns: 1fr;
+      padding: var(--spacing-xl);
+    }
+  }
+</style>

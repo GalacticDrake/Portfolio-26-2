@@ -1,0 +1,121 @@
+---
+import { siteConfig } from '../../data/home';
+
+interface Props {
+  label?: string;
+}
+
+const { label = 'GET IN TOUCH' } = Astro.props;
+---
+
+<div class="contact-bar">
+  <p class="contact-bar__label">{label}</p>
+  <div class="contact-bar__items">
+    {
+      siteConfig.contactLinks.map((item) => (
+        <a
+          href={item.href}
+          class="contact-bar__link"
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+        >
+          <img
+            src={item.icon === 'mail' ? '/icons/mail.svg' : '/icons/linkedin.svg'}
+            alt=""
+            width="18"
+            height="18"
+            class="contact-bar__icon"
+            aria-hidden="true"
+          />
+          <span>{item.label}</span>
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .contact-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-base);
+  }
+
+  .contact-bar__label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--ink-body);
+    white-space: nowrap;
+  }
+
+  .contact-bar__items {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2xl);
+  }
+
+  .contact-bar__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-height: 28px;
+    padding-block: var(--spacing-2xs);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--ink-primary);
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      color 150ms ease,
+      text-decoration-color 150ms ease;
+  }
+
+  .contact-bar__link:hover {
+    color: var(--accent-deep);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--accent-primary);
+  }
+
+  .contact-bar__link:active {
+    color: var(--accent-hover);
+  }
+
+  .contact-bar__icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .contact-bar {
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .contact-bar__label {
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .contact-bar__items {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--spacing-sm) var(--spacing-base);
+    }
+
+    .contact-bar__link {
+      font-size: 13px;
+      min-height: 36px;
+    }
+  }
+</style>

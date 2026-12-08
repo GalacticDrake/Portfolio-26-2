@@ -1,0 +1,253 @@
+---
+import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+
+export interface ConceptHighlight {
+  label: string;
+  body: string;
+  tone?: 'tinted' | 'subtle' | 'coral';
+}
+
+export interface ConceptVisual {
+  title: string;
+  caption?: string;
+  imageSrc?: string;
+}
+
+interface Props {
+  pill: string;
+  pillTone?: 'blue' | 'teal' | 'orange';
+  title: string;
+  description?: string;
+  highlights?: ConceptHighlight[];
+  primaryVisuals?: ConceptVisual[];
+  secondaryVisuals?: ConceptVisual[];
+  singleVisual?: ConceptVisual;
+}
+
+const {
+  pill,
+  pillTone = 'blue',
+  title,
+  description,
+  highlights,
+  primaryVisuals,
+  secondaryVisuals,
+  singleVisual,
+} = Astro.props;
+---
+
+<article class="cs-concept">
+  <span class:list={['cs-concept__pill', `cs-concept__pill--${pillTone}`]}>{pill}</span>
+  <h3 class="cs-concept__title">{title}</h3>
+
+  {
+    Astro.slots.has('description') ? (
+      <div class="cs-concept__desc">
+        <slot name="description" />
+      </div>
+    ) : (
+      description && <p class="cs-concept__desc">{description}</p>
+    )
+  }
+
+  {
+    highlights && highlights.length > 0 && (
+      <div class="cs-concept__highlights">
+        {highlights.map((item) => (
+          <div class:list={['cs-concept__box', `cs-concept__box--${item.tone ?? 'tinted'}`]}>
+            <p class="cs-concept__box-label">{item.label}</p>
+            <p class="cs-concept__box-body">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    primaryVisuals && primaryVisuals.length > 0 && (
+      <div class="cs-concept__grid-2">
+        {primaryVisuals.map((v) => (
+          <ImagePlaceholder
+            title={v.title}
+            caption={v.caption ?? ''}
+            imageSrc={v.imageSrc}
+            height="320px"
+          />
+        ))}
+      </div>
+    )
+  }
+
+  {
+    secondaryVisuals && secondaryVisuals.length > 0 && (
+      <div class="cs-concept__grid-3">
+        {secondaryVisuals.map((v) => (
+          <ImagePlaceholder
+            title={v.title}
+            caption={v.caption ?? ''}
+            imageSrc={v.imageSrc}
+            height="240px"
+          />
+        ))}
+      </div>
+    )
+  }
+
+  {
+    singleVisual && (
+      <ImagePlaceholder
+        title={singleVisual.title}
+        caption={singleVisual.caption ?? ''}
+        imageSrc={singleVisual.imageSrc}
+        height="280px"
+      />
+    )
+  }
+</article>
+
+<style>
+  .cs-concept {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 32px;
+    padding: var(--spacing-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xl);
+  }
+
+  .cs-concept__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--spacing-xs) 14px;
+    border-radius: var(--radius-full);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 0.96px;
+    text-transform: uppercase;
+  }
+
+  .cs-concept__pill--blue {
+    background-color: var(--surface-card);
+    color: var(--accent-deep);
+  }
+
+  .cs-concept__pill--teal {
+    background-color: #e6faf7;
+    border: var(--stroke-thin) solid #5eead4;
+    color: #0f766e;
+  }
+
+  .cs-concept__pill--orange {
+    background-color: var(--cs-accent-orange-bg, #fff3ec);
+    border: var(--stroke-thin) solid #fcd5c1;
+    color: var(--cs-accent-orange-ink, #b4430e);
+  }
+
+  .cs-concept__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 34px;
+    color: var(--ink-primary);
+  }
+
+  .cs-concept__desc {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-muted);
+  }
+
+  :global([data-theme='dc-001']) .cs-concept__desc {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .cs-concept__highlights {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  .cs-concept__box {
+    border-radius: 16px;
+    padding: var(--spacing-base);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .cs-concept__box--tinted {
+    background-color: var(--surface-card);
+  }
+
+  .cs-concept__box--subtle {
+    background-color: var(--bg-page);
+  }
+
+  .cs-concept__box--coral {
+    background-color: #fff1ec;
+  }
+
+  .cs-concept__box-label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 0.96px;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+
+  .cs-concept__box--coral .cs-concept__box-label {
+    color: #b84a24;
+  }
+
+  .cs-concept__box-body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--ink-primary);
+  }
+
+  .cs-concept__grid-2 {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  .cs-concept__grid-3 {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  @media (max-width: 960px) {
+    .cs-concept__highlights,
+    .cs-concept__grid-2,
+    .cs-concept__grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cs-concept {
+      padding: var(--spacing-xl);
+      border-radius: 24px;
+    }
+
+    .cs-concept__title {
+      font-size: 24px;
+      line-height: 30px;
+    }
+  }
+</style>

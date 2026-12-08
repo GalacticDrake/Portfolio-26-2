@@ -1,0 +1,90 @@
+---
+import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+
+interface Props {
+  moduleLabel: string;
+  title: string;
+  description: string;
+  visualTitle: string;
+  visualCaption?: string;
+  imageSrc?: string;
+}
+
+const {
+  moduleLabel,
+  title,
+  description,
+  visualTitle,
+  visualCaption = '',
+  imageSrc,
+} = Astro.props;
+---
+
+<article class="cs-module-card">
+  <div class="cs-module-card__header">
+    <h3 class="cs-module-card__title">{title}</h3>
+    <span class="cs-module-card__label">{moduleLabel}</span>
+  </div>
+
+  <p class="cs-module-card__desc">{description}</p>
+
+  <ImagePlaceholder
+    title={visualTitle}
+    caption={visualCaption}
+    imageSrc={imageSrc}
+    height="240px"
+  />
+</article>
+
+<style>
+  .cs-module-card {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 28px;
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-base);
+  }
+
+  .cs-module-card__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+  }
+
+  .cs-module-card__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 30px;
+    color: var(--ink-primary);
+  }
+
+  .cs-module-card__label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    color: var(--accent-deep);
+    white-space: nowrap;
+  }
+
+  .cs-module-card__desc {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+
+  @media (max-width: 768px) {
+    .cs-module-card {
+      padding: var(--spacing-lg);
+      border-radius: 24px;
+    }
+  }
+</style>

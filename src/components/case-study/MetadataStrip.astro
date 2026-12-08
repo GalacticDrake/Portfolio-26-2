@@ -1,0 +1,74 @@
+---
+interface MetadataItem {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  items: MetadataItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="cs-meta-strip">
+  {
+    items.map((item) => (
+      <div class="cs-meta-strip__item">
+        <p class="cs-meta-strip__label">{item.label}</p>
+        <p class="cs-meta-strip__value">{item.value}</p>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .cs-meta-strip {
+    width: 100%;
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  .cs-meta-strip__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+    min-width: 0;
+  }
+
+  .cs-meta-strip__label {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .cs-meta-strip__value {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 960px) {
+    .cs-meta-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-base);
+    }
+  }
+
+  @media (max-width: 540px) {
+    .cs-meta-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

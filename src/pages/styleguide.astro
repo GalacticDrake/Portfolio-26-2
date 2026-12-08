@@ -1,0 +1,564 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/common/Button.astro';
+import EyebrowPill from '../components/common/EyebrowPill.astro';
+import TagPill from '../components/common/TagPill.astro';
+
+const colorGroups = [
+  {
+    title: 'Backgrounds & Surfaces',
+    swatches: [
+      { name: '--bg-page', hex: '#FFFFFF', label: 'Page Background' },
+      { name: '--bg-hero-start', hex: '#FAFDFC', label: 'Hero Gradient Start' },
+      { name: '--bg-hero-end', hex: '#E8F6F3', label: 'Hero Gradient End' },
+      { name: '--surface-elevated', hex: '#FFFFFF', label: 'Elevated Surface' },
+      { name: '--surface-card', hex: '#F4FAF8', label: 'Teal Tinted Card' },
+      { name: '--surface-subtle', hex: '#FAFAFA', label: 'Subtle Surface' },
+      { name: '--surface-pill-neutral', hex: '#F7F7F7', label: 'Neutral Pill Fill' },
+      { name: '--surface-nav-glass', hex: 'rgba(255, 255, 255, 0.9)', label: 'Floating Nav Glass' },
+    ],
+  },
+  {
+    title: 'Ink & Text',
+    swatches: [
+      { name: '--ink-primary', hex: '#0B0B0B', label: 'Primary Ink' },
+      { name: '--ink-body', hex: '#505050', label: 'Body Ink' },
+      { name: '--ink-muted', hex: '#757575', label: 'Muted / Overline Ink' },
+      { name: '--ink-metric', hex: '#3B3B3B', label: 'Metric Value Ink' },
+      { name: '--ink-on-accent', hex: '#FFFFFF', label: 'Ink on Accent' },
+    ],
+  },
+  {
+    title: 'Teal Accent & Borders',
+    swatches: [
+      { name: '--accent-primary', hex: '#148F84', label: 'Jade Teal Primary' },
+      { name: '--accent-hover', hex: '#0F766E', label: 'Teal Hover' },
+      { name: '--accent-deep', hex: '#0B5E57', label: 'Deep Teal (AA Safe)' },
+      { name: '--accent-tag-bg', hex: 'rgba(20, 143, 132, 0.06)', label: 'Tag Pill 6% Tint' },
+      { name: '--accent-tag-border', hex: 'rgba(20, 143, 132, 0.5)', label: 'Tag Pill 50% Border' },
+      { name: '--border-hairline', hex: '#E8E8E8', label: 'Hairline Border' },
+      { name: '--border-strong', hex: '#000000', label: 'Strong Border' },
+      { name: '--divider-subtle', hex: 'rgba(34, 34, 34, 0.1)', label: 'Subtle Divider' },
+    ],
+  },
+  {
+    title: 'Footer Palette',
+    swatches: [
+      { name: '--footer-bg', hex: '#148F84', label: 'Footer Background' },
+      { name: '--footer-link', hex: '#FAFDFC', label: 'Footer Link' },
+      { name: '--footer-link-muted', hex: '#CBEAE4', label: 'Footer Link Muted' },
+      { name: '--footer-divider', hex: 'rgba(255, 255, 255, 0.25)', label: 'Footer Divider' },
+    ],
+  },
+];
+
+const radiiTokens = [
+  { name: '--radius-sm', value: '8px' },
+  { name: '--radius-md', value: '16px' },
+  { name: '--radius-lg', value: '24px' },
+  { name: '--radius-pill-eyebrow', value: '32px' },
+  { name: '--radius-xl', value: '40px' },
+  { name: '--radius-footer', value: '64px' },
+  { name: '--radius-full', value: '999px' },
+];
+
+const spacingTokens = [
+  { name: '--spacing-2xs', value: '4px' },
+  { name: '--spacing-xs', value: '6px' },
+  { name: '--spacing-sm', value: '8px' },
+  { name: '--spacing-md', value: '12px' },
+  { name: '--spacing-base', value: '16px' },
+  { name: '--spacing-lg', value: '20px' },
+  { name: '--spacing-xl', value: '24px' },
+  { name: '--spacing-2xl', value: '32px' },
+  { name: '--spacing-3xl', value: '40px' },
+  { name: '--spacing-4xl', value: '48px' },
+  { name: '--spacing-5xl', value: '60px' },
+  { name: '--spacing-6xl', value: '80px' },
+  { name: '--spacing-7xl', value: '100px' },
+  { name: '--spacing-section', value: '120px' },
+];
+---
+
+<BaseLayout title="Teal Design System — Temporary Styleguide">
+  <header class="sg-banner">
+    <div class="sg-container">
+      <EyebrowPill label="TEMPORARY STYLEGUIDE" variant="hero" />
+      <h1 class="type-display-hero" style="margin-top: var(--spacing-base);">
+        Portfolio Design Library — <span class="type-display-hero-emphasis">Teal System</span>
+      </h1>
+      <p class="type-body-lead" style="margin-top: var(--spacing-sm); max-width: 720px;">
+        Verification page for color tokens, typography scale (Afacad &amp; Rubik), buttons, pills, spacing, and radii.
+      </p>
+    </div>
+  </header>
+
+  <main class="sg-container sg-main">
+    <!-- 1. Color Swatches -->
+    <section class="sg-section">
+      <p class="type-label-overline">01 · FOUNDATIONS</p>
+      <h2 class="type-heading-h1" style="margin-top: var(--spacing-xs);">Color Swatches</h2>
+
+      <div class="sg-color-groups">
+        {
+          colorGroups.map((group) => (
+            <div class="sg-color-group">
+              <h3 class="type-heading-h4">{group.title}</h3>
+              <div class="sg-swatch-grid">
+                {group.swatches.map((swatch) => (
+                  <div class="sg-swatch-card">
+                    <div
+                      class="sg-swatch-color"
+                      style={`background-color: var(${swatch.name});`}
+                    />
+                    <div class="sg-swatch-meta">
+                      <span class="type-label-author-name">{swatch.label}</span>
+                      <code class="sg-code">{swatch.name}</code>
+                      <span class="type-label-author-role">{swatch.hex}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 2. Headings & Display Scale -->
+    <section class="sg-section">
+      <p class="type-label-overline">02 · TYPOGRAPHY — HEADINGS &amp; DISPLAY</p>
+      <h2 class="type-heading-h1" style="margin-top: var(--spacing-xs);">Headings (Afacad)</h2>
+
+      <div class="sg-type-list">
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Display / Hero</span>
+            <span class="type-label-author-role">Afacad Regular · 56 / 68px</span>
+          </div>
+          <p class="type-display-hero">Designing thoughtful digital products.</p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Display / Hero Emphasis</span>
+            <span class="type-label-author-role">Afacad Bold · 56 / 68px</span>
+          </div>
+          <p class="type-display-hero-emphasis">Clarity through craft.</p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Heading / Section H1</span>
+            <span class="type-label-author-role">Afacad Medium · 38 / 46px</span>
+          </div>
+          <h1 class="type-heading-h1">Selected Case Studies</h1>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Heading / Project H2</span>
+            <span class="type-label-author-role">Afacad Medium · 38 / 46px</span>
+          </div>
+          <h2 class="type-heading-h2">Cuddles — Auditing &amp; Fixing an AI-Built App</h2>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Heading / Subsection H3</span>
+            <span class="type-label-author-role">Afacad Regular · 30 / 42px</span>
+          </div>
+          <h3 class="type-heading-h3">Discovery &amp; Synthesis</h3>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Heading / Card H4</span>
+            <span class="type-label-author-role">Afacad Medium · 20 / 28px</span>
+          </div>
+          <h4 class="type-heading-h4">UI &amp; Visual Craft</h4>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Heading / Footer Brand</span>
+            <span class="type-label-author-role">Afacad Medium · 26 / 26px</span>
+          </div>
+          <p class="type-heading-footer-brand" style="color: var(--ink-primary);">Portfolio Brand</p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Metric / Value</span>
+            <span class="type-label-author-role">Afacad Bold · 28 / 34px</span>
+          </div>
+          <p class="type-metric-value">81 Observations → 15 Findings</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Body & Label Scale -->
+    <section class="sg-section">
+      <p class="type-label-overline">03 · TYPOGRAPHY — BODY &amp; LABELS</p>
+      <h2 class="type-heading-h1" style="margin-top: var(--spacing-xs);">Body &amp; Labels (Rubik)</h2>
+
+      <div class="sg-type-list">
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Body / Hero Welcome</span>
+            <span class="type-label-author-role">Rubik Light · 20 / 24px</span>
+          </div>
+          <p class="type-body-welcome">Welcome to my design portfolio</p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Body / Lead</span>
+            <span class="type-label-author-role">Rubik Regular · 18 / 32px</span>
+          </div>
+          <p class="type-body-lead">
+            Turning complex user research and product constraints into calm, accessible interfaces.
+          </p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Body / Default</span>
+            <span class="type-label-author-role">Rubik Regular · 16 / 26px</span>
+          </div>
+          <p class="type-body-default">
+            Each case study documents the problem space, research rigour, design trade-offs, and measurable outcomes across mobile, smart home, and enterprise systems.
+          </p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Body / Quote</span>
+            <span class="type-label-author-role">Rubik Light · 16 / 26px</span>
+          </div>
+          <p class="type-body-quote">
+            “Strong information hierarchy made the daily workflow effortless to scan.”
+          </p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Body / Nav Link</span>
+            <span class="type-label-author-role">Rubik Light · 16 / 20px</span>
+          </div>
+          <p class="type-body-nav" style="color: var(--ink-primary);">Case Studies</p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Body / Small</span>
+            <span class="type-label-author-role">Rubik Regular · 14 / 21px</span>
+          </div>
+          <p class="type-body-small">Secondary caption or metadata description text.</p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Label / Overline</span>
+            <span class="type-label-author-role">Rubik Regular · 14 / 17px · +1.4px</span>
+          </div>
+          <p class="type-label-overline">TOOLS &amp; LENSES</p>
+        </div>
+
+        <div class="sg-type-row">
+          <div class="sg-type-spec">
+            <span class="type-label-author-name">Label / Author Name &amp; Role</span>
+            <span class="type-label-author-role">Rubik Medium 14/20 &amp; Regular 12/17</span>
+          </div>
+          <div>
+            <p class="type-label-author-name">Alex Rivera</p>
+            <p class="type-label-author-role">Staff Product Designer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Buttons & Pills -->
+    <section class="sg-section">
+      <p class="type-label-overline">04 · COMPONENTS</p>
+      <h2 class="type-heading-h1" style="margin-top: var(--spacing-xs);">Buttons &amp; Pills</h2>
+
+      <div class="sg-panel">
+        <h3 class="type-heading-h4">Buttons — All 12 Matrix Variants</h3>
+        <p class="type-body-small" style="margin-top: var(--spacing-2xs);">
+          Interactive Default buttons also respond to live hover and focus-visible. Hover &amp; Disabled columns preview fixed states.
+        </p>
+
+        <div class="sg-button-grid">
+          <div class="sg-button-row-label type-label-author-name">Primary · Regular</div>
+          <Button variant="primary" size="regular" label="VIEW CASE STUDY" />
+          <Button variant="primary" size="regular" statePreview="hover" label="VIEW CASE STUDY" />
+          <Button variant="primary" size="regular" statePreview="disabled" label="VIEW CASE STUDY" />
+
+          <div class="sg-button-row-label type-label-author-name">Primary · Compact</div>
+          <Button variant="primary" size="compact" label="VIEW CASE STUDY" />
+          <Button variant="primary" size="compact" statePreview="hover" label="VIEW CASE STUDY" />
+          <Button variant="primary" size="compact" statePreview="disabled" label="VIEW CASE STUDY" />
+
+          <div class="sg-button-row-label type-label-author-name">Secondary · Regular</div>
+          <Button variant="secondary" size="regular" label="VIEW CASE STUDY" />
+          <Button variant="secondary" size="regular" statePreview="hover" label="VIEW CASE STUDY" />
+          <Button variant="secondary" size="regular" statePreview="disabled" label="VIEW CASE STUDY" />
+
+          <div class="sg-button-row-label type-label-author-name">Secondary · Compact</div>
+          <Button variant="secondary" size="compact" label="VIEW CASE STUDY" />
+          <Button variant="secondary" size="compact" statePreview="hover" label="VIEW CASE STUDY" />
+          <Button variant="secondary" size="compact" statePreview="disabled" label="VIEW CASE STUDY" />
+        </div>
+      </div>
+
+      <div class="sg-panel" style="margin-top: var(--spacing-xl);">
+        <h3 class="type-heading-h4">Eyebrow Pills &amp; Tag Pills</h3>
+        <div class="sg-pill-row">
+          <EyebrowPill label="CASE STUDIES" variant="neutral" />
+          <EyebrowPill label="CASE STUDIES" variant="hero" />
+          <TagPill label="UX AUDIT" variant="accent" />
+          <TagPill label="MOBILE (ANDROID)" variant="accent" />
+          <TagPill label="DESIGN SYSTEMS" variant="neutral" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Spacing & Radii -->
+    <section class="sg-section">
+      <p class="type-label-overline">05 · SPACING &amp; RADII</p>
+      <h2 class="type-heading-h1" style="margin-top: var(--spacing-xs);">Scale &amp; Elevation</h2>
+
+      <div class="sg-two-col">
+        <div class="sg-panel">
+          <h3 class="type-heading-h4" style="margin-bottom: var(--spacing-base);">Spacing Scale</h3>
+          <div class="sg-spacing-list">
+            {
+              spacingTokens.map((item) => (
+                <div class="sg-spacing-row">
+                  <code class="sg-code">{item.name}</code>
+                  <span class="type-label-author-role">{item.value}</span>
+                  <div class="sg-spacing-bar" style={`width: ${item.value};`} />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="sg-panel">
+          <h3 class="type-heading-h4" style="margin-bottom: var(--spacing-base);">Border Radii &amp; Shadows</h3>
+          <div class="sg-radii-grid">
+            {
+              radiiTokens.map((r) => (
+                <div class="sg-radius-box" style={`border-radius: var(${r.name});`}>
+                  <code class="sg-code">{r.name}</code>
+                  <span class="type-label-author-role">{r.value}</span>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="sg-shadow-row">
+            <div class="sg-shadow-card" style="box-shadow: var(--elevation-card-subtle);">
+              <span class="type-label-author-name">Elevation / Card Subtle</span>
+              <code class="sg-code">--elevation-card-subtle</code>
+            </div>
+            <div class="sg-shadow-card" style="box-shadow: var(--elevation-floating-nav);">
+              <span class="type-label-author-name">Elevation / Floating Nav</span>
+              <code class="sg-code">--elevation-floating-nav</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .sg-container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--spacing-xl);
+  }
+
+  .sg-banner {
+    background: linear-gradient(180deg, var(--bg-hero-start) 0%, var(--bg-hero-end) 100%);
+    border-bottom: var(--stroke-thin) solid var(--border-hairline);
+    padding: var(--spacing-5xl) 0 var(--spacing-4xl);
+  }
+
+  .sg-main {
+    padding-top: var(--spacing-5xl);
+    padding-bottom: var(--spacing-section);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6xl);
+  }
+
+  .sg-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sg-color-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+    margin-top: var(--spacing-xl);
+  }
+
+  .sg-color-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-base);
+  }
+
+  .sg-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--spacing-base);
+  }
+
+  .sg-swatch-card {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .sg-swatch-color {
+    height: 76px;
+    border-bottom: var(--stroke-thin) solid var(--border-hairline);
+  }
+
+  .sg-swatch-meta {
+    padding: var(--spacing-md) var(--spacing-base);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+  }
+
+  .sg-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: var(--accent-deep);
+  }
+
+  .sg-type-list {
+    margin-top: var(--spacing-xl);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-subtle);
+    overflow: hidden;
+  }
+
+  .sg-type-row {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+    padding: var(--spacing-xl);
+    border-bottom: var(--stroke-thin) solid var(--border-hairline);
+  }
+
+  .sg-type-row:last-child {
+    border-bottom: none;
+  }
+
+  .sg-type-spec {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+  }
+
+  .sg-panel {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-xl);
+    background-color: var(--surface-subtle);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+  }
+
+  .sg-button-grid {
+    margin-top: var(--spacing-xl);
+    display: grid;
+    grid-template-columns: 160px repeat(3, max-content);
+    gap: var(--spacing-base) var(--spacing-xl);
+    align-items: center;
+    overflow-x: auto;
+  }
+
+  .sg-pill-row {
+    margin-top: var(--spacing-base);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-base);
+    align-items: center;
+  }
+
+  .sg-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+  }
+
+  .sg-spacing-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .sg-spacing-row {
+    display: grid;
+    grid-template-columns: 140px 48px 1fr;
+    gap: var(--spacing-md);
+    align-items: center;
+  }
+
+  .sg-spacing-bar {
+    height: 12px;
+    background-color: var(--accent-primary);
+    border-radius: var(--radius-sm);
+  }
+
+  .sg-radii-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-base);
+  }
+
+  .sg-radius-box {
+    width: 150px;
+    padding: var(--spacing-md);
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--accent-primary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+  }
+
+  .sg-shadow-row {
+    margin-top: var(--spacing-xl);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-base);
+  }
+
+  .sg-shadow-card {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+  }
+
+  @media (max-width: 900px) {
+    .sg-type-row,
+    .sg-two-col,
+    .sg-shadow-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+interface Props {
+  variant?: 'elevated' | 'tinted' | 'warm' | 'alert' | 'plain' | 'outline';
+  overline?: string;
+  title?: string;
+  class?: string;
+}
+
+const { variant = 'elevated', overline, title, class: className = '' } = Astro.props;
+---
+
+<div class:list={['cs-info-card', `cs-info-card--${variant}`, className]}>
+  {overline && <p class="cs-info-card__overline">{overline}</p>}
+  {title && <h3 class="cs-info-card__title">{title}</h3>}
+  <div class="cs-info-card__content">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .cs-info-card {
+    border-radius: 24px;
+    padding: 28px var(--spacing-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    border: var(--stroke-thin) solid var(--border-hairline);
+  }
+
+  .cs-info-card--elevated {
+    background-color: var(--surface-elevated);
+  }
+
+  .cs-info-card--tinted {
+    background-color: var(--surface-card);
+    border-color: transparent;
+  }
+
+  .cs-info-card--warm {
+    background-color: var(--cs-surface-warm, var(--surface-card));
+    border-color: var(--border-hairline);
+  }
+
+  .cs-info-card--alert {
+    background-color: var(--cs-status-alert-bg, var(--surface-elevated));
+    border-color: var(--cs-status-alert, var(--border-hairline));
+  }
+
+  .cs-info-card--plain {
+    background-color: transparent;
+    border-color: transparent;
+    padding: var(--spacing-xl);
+  }
+
+  .cs-info-card--outline {
+    background-color: transparent;
+    border-color: var(--border-hairline);
+    padding: var(--spacing-xl);
+  }
+
+  .cs-info-card--plain .cs-info-card__title,
+  .cs-info-card--outline .cs-info-card__title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .cs-info-card--plain .cs-info-card__content,
+  .cs-info-card--outline .cs-info-card__content {
+    color: var(--ink-muted);
+    gap: 0;
+  }
+
+  .cs-info-card__overline {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 0.96px;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+
+  .cs-info-card__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 30px;
+    color: var(--ink-primary);
+  }
+
+  .cs-info-card__content {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-body);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .cs-info-card__content :global(ul) {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  @media (max-width: 768px) {
+    .cs-info-card {
+      padding: var(--spacing-xl);
+      border-radius: 20px;
+    }
+  }
+</style>

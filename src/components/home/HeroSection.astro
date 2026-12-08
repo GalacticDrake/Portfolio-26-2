@@ -1,0 +1,160 @@
+---
+import PageContainer from '../layout/PageContainer.astro';
+import ContactBar from '../layout/ContactBar.astro';
+import { heroData } from '../../data/home';
+---
+
+<section class="hero">
+  <PageContainer class="hero__inner">
+    <div class="hero__content">
+      <p class="hero__welcome">{heroData.welcome}</p>
+      <h1 class="hero__headline" aria-label={heroData.headlines[0]}>
+        {
+          heroData.headlines.map((line, index) => (
+            <span
+              class:list={['hero__phrase', index === 0 && 'is-active']}
+              aria-hidden="true"
+              data-hero-phrase
+            >
+              {line}
+            </span>
+          ))
+        }
+      </h1>
+    </div>
+
+    <ContactBar />
+  </PageContainer>
+</section>
+
+<script>
+  const phrases = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-phrase]'));
+
+  if (phrases.length > 1) {
+    let activeIndex = 0;
+
+    window.setInterval(() => {
+      const current = phrases[activeIndex];
+      const nextIndex = (activeIndex + 1) % phrases.length;
+      const next = phrases[nextIndex];
+
+      current.classList.remove('is-active');
+      current.classList.add('is-exiting');
+
+      // Reset exiting state after transition completes so it enters from below next time
+      window.setTimeout(() => {
+        current.classList.remove('is-exiting');
+      }, 1550);
+
+      next.classList.remove('is-exiting');
+      next.classList.add('is-active');
+
+      activeIndex = nextIndex;
+    }, 3800);
+  }
+</script>
+
+<style>
+  .hero {
+    width: 100%;
+    min-height: 100dvh;
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+    display: flex;
+    background-image: linear-gradient(
+      143deg,
+      var(--bg-hero-start) 13.56%,
+      var(--bg-hero-end) 86.44%
+    );
+  }
+
+  .hero :global(.hero__inner) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4xl);
+  }
+
+  .hero__content {
+    width: 100%;
+    margin-block: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-base);
+    text-align: center;
+  }
+
+  .hero__welcome {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 24px;
+    color: var(--ink-body);
+  }
+
+  .hero__headline {
+    width: 100%;
+    max-width: 980px;
+    padding-block: 4px;
+    overflow: hidden;
+    display: grid;
+    grid-template-areas: 'phrase';
+    align-items: center;
+    justify-items: center;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 68px;
+    color: var(--ink-primary);
+  }
+
+  .hero__phrase {
+    grid-area: phrase;
+    visibility: hidden;
+    transform: translateY(calc(100% + 100px));
+    transition: none;
+    pointer-events: none;
+  }
+
+  .hero__phrase.is-active {
+    visibility: visible;
+    transform: translateY(0);
+    transition: transform 1500ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: auto;
+  }
+
+  .hero__phrase.is-exiting {
+    visibility: visible;
+    transform: translateY(calc(-100% - 100px));
+    transition: transform 1500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      min-height: 100dvh;
+      padding-top: var(--spacing-4xl);
+      padding-bottom: var(--spacing-2xl);
+      background-image: linear-gradient(
+        121deg,
+        var(--bg-hero-start) 13.56%,
+        var(--bg-hero-end) 86.44%
+      );
+    }
+
+    .hero :global(.hero__inner) {
+      gap: var(--spacing-3xl);
+    }
+
+    .hero__welcome {
+      font-size: 14px;
+      line-height: 24px;
+    }
+
+    .hero__headline {
+      font-size: 28px;
+      line-height: 36px;
+    }
+  }
+</style>
