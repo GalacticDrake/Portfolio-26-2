@@ -1,0 +1,213 @@
+---
+export interface BoundaryCard {
+  pill: string;
+  pillTone: 'green' | 'neutral' | 'coral';
+  iconSrc: string;
+  title: string;
+  body: string;
+}
+
+interface Props {
+  narrativeTitle: string;
+  narrativeParagraphs: string[];
+  narrativeQuote: string;
+  boundariesTitle: string;
+  boundaries: BoundaryCard[];
+}
+
+const {
+  narrativeTitle,
+  narrativeParagraphs,
+  narrativeQuote,
+  boundariesTitle,
+  boundaries,
+} = Astro.props;
+---
+
+<div class="cs-context-split">
+  <div class="cs-context-split__narrative">
+    <h3 class="cs-context-split__narrative-title">{narrativeTitle}</h3>
+    <div class="cs-context-split__narrative-body">
+      {narrativeParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <p class="cs-context-split__quote">{narrativeQuote}</p>
+  </div>
+
+  <div class="cs-context-split__boundaries">
+    <h3 class="cs-context-split__boundaries-title">{boundariesTitle}</h3>
+    <div class="cs-context-split__cards">
+      {
+        boundaries.map((card) => (
+          <div class="cs-boundary-card">
+            <div class="cs-boundary-card__top">
+              <span class:list={['cs-boundary-card__pill', `cs-boundary-card__pill--${card.pillTone}`]}>
+                {card.pill}
+              </span>
+              <img
+                src={card.iconSrc}
+                alt=""
+                width="16"
+                height="16"
+                class="cs-boundary-card__icon"
+                aria-hidden="true"
+              />
+            </div>
+            <p class="cs-boundary-card__title">{card.title}</p>
+            <p class="cs-boundary-card__body">{card.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .cs-context-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .cs-context-split__narrative {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 24px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cs-context-split__narrative-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: normal;
+    color: var(--ink-primary);
+  }
+
+  .cs-context-split__narrative-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: normal;
+    color: var(--ink-muted);
+  }
+
+  .cs-context-split__quote {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: normal;
+    color: #637660;
+  }
+
+  .cs-context-split__boundaries {
+    background-color: var(--cs-surface-warm, #f0e6d7);
+    border-radius: 24px;
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cs-context-split__boundaries-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: normal;
+    color: var(--ink-primary);
+  }
+
+  .cs-context-split__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+    flex: 1;
+  }
+
+  .cs-boundary-card {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cs-boundary-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .cs-boundary-card__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 10px;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  .cs-boundary-card__pill--green {
+    background-color: #e6ecdf;
+    color: #3e593a;
+  }
+
+  .cs-boundary-card__pill--neutral {
+    background-color: #f5f0e8;
+    color: #6b5d4a;
+  }
+
+  .cs-boundary-card__pill--coral {
+    background-color: #f9e7df;
+    color: #8b3e30;
+  }
+
+  .cs-boundary-card__icon {
+    width: 16px;
+    height: 16px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .cs-boundary-card__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: normal;
+    color: var(--ink-primary);
+  }
+
+  .cs-boundary-card__body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: normal;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 960px) {
+    .cs-context-split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cs-context-split__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

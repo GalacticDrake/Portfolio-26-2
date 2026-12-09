@@ -4,26 +4,34 @@ export interface SerpentineStep {
   title: string;
   description: string;
   iconSrc: string;
-  tint?: 'light' | 'mid' | 'dark';
+  tint?: 'light' | 'mid' | 'dark' | 'slate';
 }
 
 interface Props {
   heading?: string;
   subheading?: string;
   steps: SerpentineStep[];
+  arrowRightSrc?: string;
+  arrowLeftSrc?: string;
+  arrowDownSrc?: string;
+  class?: string;
 }
 
 const {
   heading = 'Methodology',
   subheading = 'A six-step research and design process for Home Assistant Green, from exploration to OHF handoff.',
   steps,
+  arrowRightSrc = '/icons/cs-002/arrow-right.svg',
+  arrowLeftSrc = '/icons/cs-002/arrow-left.svg',
+  arrowDownSrc = '/icons/cs-002/arrow-down.svg',
+  class: className = '',
 } = Astro.props;
 
 const row1 = steps.slice(0, 3);
 const row2 = steps.slice(3, 6);
 ---
 
-<div class="cs-serpentine">
+<div class:list={['cs-serpentine', className]}>
   <div class="cs-serpentine__header">
     <h3 class="cs-serpentine__title">{heading}</h3>
     <p class="cs-serpentine__sub">{subheading}</p>
@@ -47,7 +55,7 @@ const row2 = steps.slice(3, 6);
             </article>
             {idx < 2 && (
               <div class="cs-serpentine__arrow cs-serpentine__arrow--h" aria-hidden="true">
-                <img src="/icons/cs-002/arrow-right.svg" alt="" width="24" height="18" />
+                <img src={arrowRightSrc} alt="" width="24" height="18" />
               </div>
             )}
           </>
@@ -55,44 +63,50 @@ const row2 = steps.slice(3, 6);
       }
     </div>
 
-    <!-- Down connector on right -->
-    <div class="cs-serpentine__down-row" aria-hidden="true">
-      <div class="cs-serpentine__down-slot">
-        <img src="/icons/cs-002/arrow-down.svg" alt="" width="18" height="24" />
-      </div>
-    </div>
+    {
+      row2.length > 0 && (
+        <>
+          <!-- Down connector on right -->
+          <div class="cs-serpentine__down-row" aria-hidden="true">
+            <div class="cs-serpentine__down-slot">
+              <img src={arrowDownSrc} alt="" width="18" height="24" />
+            </div>
+          </div>
 
-    <!-- Row 2: 06 <- 05 <- 04 (visual serpentine on desktop; DOM order 04..06 for mobile & accessibility) -->
-    <div class="cs-serpentine__row cs-serpentine__row--reverse">
-      {
-        row2.map((step, idx) => (
-          <>
-            <article class:list={['cs-step', `cs-step--${step.tint ?? 'light'}`]}>
-              <div class="cs-step__art">
-                <span class="cs-step__num">{step.number}</span>
-                <img src={step.iconSrc} alt="" width="44" height="44" class="cs-step__icon" aria-hidden="true" />
-              </div>
-              <div class="cs-step__body">
-                <h4 class="cs-step__title">{step.title}</h4>
-                <p class="cs-step__desc">{step.description}</p>
-              </div>
-            </article>
-            {idx < 2 && (
-              <div class="cs-serpentine__arrow cs-serpentine__arrow--h" aria-hidden="true">
-                <img src="/icons/cs-002/arrow-left.svg" alt="" width="24" height="18" />
-              </div>
-            )}
-          </>
-        ))
-      }
-    </div>
+          <!-- Row 2: 06 <- 05 <- 04 (visual serpentine on desktop; DOM order 04..06 for mobile & accessibility) -->
+          <div class="cs-serpentine__row cs-serpentine__row--reverse">
+            {
+              row2.map((step, idx) => (
+                <>
+                  <article class:list={['cs-step', `cs-step--${step.tint ?? 'light'}`]}>
+                    <div class="cs-step__art">
+                      <span class="cs-step__num">{step.number}</span>
+                      <img src={step.iconSrc} alt="" width="44" height="44" class="cs-step__icon" aria-hidden="true" />
+                    </div>
+                    <div class="cs-step__body">
+                      <h4 class="cs-step__title">{step.title}</h4>
+                      <p class="cs-step__desc">{step.description}</p>
+                    </div>
+                  </article>
+                  {idx < 2 && (
+                    <div class="cs-serpentine__arrow cs-serpentine__arrow--h" aria-hidden="true">
+                      <img src={arrowLeftSrc} alt="" width="24" height="18" />
+                    </div>
+                  )}
+                </>
+              ))
+            }
+          </div>
+        </>
+      )
+    }
   </div>
 </div>
 
 <style>
   .cs-serpentine {
-    background-color: rgba(237, 247, 252, 0.65);
-    border: var(--stroke-thin) solid var(--border-hairline);
+    background-color: var(--cs-serp-bg, rgba(237, 247, 252, 0.65));
+    border: var(--stroke-thin) solid var(--cs-serp-border, var(--border-hairline));
     border-radius: 28px;
     padding: var(--spacing-xl);
     display: flex;
@@ -112,7 +126,7 @@ const row2 = steps.slice(3, 6);
     font-weight: 500;
     font-size: 32px;
     line-height: 40px;
-    color: var(--ink-primary);
+    color: var(--cs-serp-title, var(--ink-primary));
   }
 
   .cs-serpentine__sub {
@@ -120,7 +134,7 @@ const row2 = steps.slice(3, 6);
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
-    color: #113b54;
+    color: var(--cs-serp-sub, #113b54);
     text-align: right;
   }
 
@@ -166,8 +180,8 @@ const row2 = steps.slice(3, 6);
   }
 
   .cs-step {
-    background-color: var(--surface-elevated);
-    border: var(--stroke-thin) solid #d8e2eb;
+    background-color: var(--cs-serp-card-bg, var(--surface-elevated));
+    border: var(--stroke-thin) solid var(--cs-serp-card-border, #d8e2eb);
     border-radius: 20px;
     padding: var(--spacing-xl);
     display: flex;
@@ -179,23 +193,55 @@ const row2 = steps.slice(3, 6);
     position: relative;
     height: 92px;
     border-radius: 12px;
-    background-color: #edf7fc;
+    background-color: var(--cs-serp-art-light, #edf7fc);
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
   .cs-step--mid .cs-step__art {
-    background-color: #e2eff6;
+    background-color: var(--cs-serp-art-mid, #e2eff6);
+  }
+
+  .cs-step--slate .cs-step__art {
+    background-color: #f1f5f9;
+  }
+
+  .cs-step--slate .cs-step__num {
+    color: #475569;
+  }
+
+  .cs-serpentine--testing {
+    --cs-serp-bg: rgba(237, 247, 252, 0.55);
+    --cs-serp-border: #e2e8f0;
+    --cs-serp-sub: #475569;
+    --cs-serp-card-bg: #ffffff;
+    --cs-serp-card-border: #e2e8f0;
+    --cs-serp-art-dark: #103b54;
+    --cs-serp-dark-num: #82cbe5;
+    --cs-serp-dark-title: #ffffff;
+    --cs-serp-dark-desc: #cbe8f5;
+  }
+
+  .cs-serpentine--testing .cs-step__num {
+    color: #007fa8;
+  }
+
+  .cs-serpentine--testing .cs-step--slate .cs-step__num {
+    color: #475569;
+  }
+
+  .cs-serpentine--testing .cs-step--dark .cs-step__num {
+    color: #82cbe5;
   }
 
   .cs-step--dark {
-    background-color: var(--cs-dark-surface, #09293b);
+    background-color: var(--cs-serp-dark-bg, var(--cs-dark-surface, #09293b));
     border-color: transparent;
   }
 
   .cs-step--dark .cs-step__art {
-    background-color: var(--cs-dark-surface, #09293b);
+    background-color: var(--cs-serp-art-dark, var(--cs-dark-surface, #09293b));
   }
 
   .cs-step__num {
@@ -207,11 +253,11 @@ const row2 = steps.slice(3, 6);
     font-size: 12px;
     line-height: 20px;
     letter-spacing: 1.4px;
-    color: #113b54;
+    color: var(--cs-serp-sub, #113b54);
   }
 
   .cs-step--dark .cs-step__num {
-    color: #e2eff6;
+    color: var(--cs-serp-dark-num, #e2eff6);
   }
 
   .cs-step__body {
@@ -225,7 +271,7 @@ const row2 = steps.slice(3, 6);
     font-weight: 500;
     font-size: 20px;
     line-height: 28px;
-    color: var(--ink-primary);
+    color: var(--cs-serp-title, var(--ink-primary));
   }
 
   .cs-step__desc {
@@ -233,15 +279,15 @@ const row2 = steps.slice(3, 6);
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
-    color: #113b54;
+    color: var(--cs-serp-sub, #113b54);
   }
 
   .cs-step--dark .cs-step__title {
-    color: #e2eff6;
+    color: var(--cs-serp-dark-title, #e2eff6);
   }
 
   .cs-step--dark .cs-step__desc {
-    color: #edf7fc;
+    color: var(--cs-serp-dark-desc, #edf7fc);
   }
 
   @media (max-width: 960px) {

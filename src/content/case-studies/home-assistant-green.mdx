@@ -16,8 +16,9 @@ metadata:
   - label: "TOOLS & AI"
     value: "Figma, Figma Make (Interactive Calendar), Obsidian"
 heroVisual:
-  title: "HERO VISUAL — Images/CS-002/ha-hero.png"
+  title: "HERO VISUAL"
   caption: "Home Assistant Green hardware & energy awareness overview (Open Home Foundation)"
+  image: "../../assets/images/cs-002/hero.png"
 tldr:
   eyebrow: "AT A GLANCE"
   heading: "Overview"
@@ -34,23 +35,32 @@ tldr:
     - label: "THE PRODUCT & PARTNER"
       body: "Collaborated with the Open Home Foundation (OHF) to expand energy-tracking and sustainability awareness for Home Assistant Green."
     - label: "THE CHALLENGE"
-      body: "Rising energy costs drive solar and heat-pump adoption, yet OHF lacked clarity on how users think about energy savings without overwhelming less technical households."
+      body: "Rising energy costs drive solar and heat-pump adoption, yet OHF lacked clarity on how users think about energy savings and sought to explore how users implement solutions to combat this rising cost."
     - label: "MY ROLE (8-PERSON TEAM)"
       body: "Led the design team for wireframe designs (including the interactive calendar in Figma Make), and assisted on surveys, interviews, contextual inquiry, affinity mapping, and documentation."
     - label: "KEY OUTCOME"
-      body: "Handed over research insights, two dashboard concepts, and an interactive calendar prototype to OHF's design and engineering teams on 30 March 2026."
+      body: "Handed over research insights, two dashboard concepts, and an interactive calendar prototype to OHF's design and engineering teams."
 ---
 
-import CaseStudySection from '../../components/case-study/CaseStudySection.astro';
-import TwoColumnGrid from '../../components/case-study/TwoColumnGrid.astro';
-import InfoCard from '../../components/case-study/InfoCard.astro';
-import ImagePlaceholder from '../../components/common/ImagePlaceholder.astro';
-import ExternalLink from '../../components/common/ExternalLink.astro';
-import MethodologySerpentine from '../../components/case-study/MethodologySerpentine.astro';
-import SurveySynthesisSplit from '../../components/case-study/SurveySynthesisSplit.astro';
-import ConceptShowcaseCard from '../../components/case-study/ConceptShowcaseCard.astro';
-import TradeoffCard from '../../components/case-study/TradeoffCard.astro';
-import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro';
+import CaseStudySection from "../../components/case-study/CaseStudySection.astro";
+import TwoColumnGrid from "../../components/case-study/TwoColumnGrid.astro";
+import InfoCard from "../../components/case-study/InfoCard.astro";
+import ExternalLink from "../../components/common/ExternalLink.astro";
+import MethodologySerpentine from "../../components/case-study/MethodologySerpentine.astro";
+import SurveySynthesisSplit from "../../components/case-study/SurveySynthesisSplit.astro";
+import ConceptShowcaseCard from "../../components/case-study/ConceptShowcaseCard.astro";
+import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
+import ProcessStageGrid from "../../components/case-study/ProcessStageGrid.astro";
+import concept1AbsoluteKwh from "../../assets/images/cs-002/concept-1-absolute-kwh.png";
+import concept1AbsoluteCurrency from "../../assets/images/cs-002/concept-1-absolute-currency.png";
+import concept1Percentage from "../../assets/images/cs-002/concept-1-percentage.png";
+import concept1Donut from "../../assets/images/cs-002/concept-1-donut.png";
+import concept1Redzone from "../../assets/images/cs-002/concept-1-redzone.png";
+import concept1aCalendar from "../../assets/images/cs-002/concept-1a-calendar.png";
+import concept2Compact from "../../assets/images/cs-002/concept-2-compact.png";
+import concept2Detailed from "../../assets/images/cs-002/concept-2-detailed.png";
+import concept2Horizontal from "../../assets/images/cs-002/concept-2-horizontal.png";
+import concept2Vertical from "../../assets/images/cs-002/concept-2-vertical.png";
 
 <CaseStudySection eyebrow="01 — DISCOVERY & SYNTHESIS" heading="Understanding Smart-Home Energy Habits">
   <MethodologySerpentine
@@ -67,7 +77,7 @@ import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro
         number: '02',
         title: 'Community survey (N = 86)',
         description:
-          'Quantified energy motivations (89.5% cost), smart-home setups, and regional sampling bias.',
+          'Quantified energy motivations (89.5% cost), smart-home setups, and household habits.',
         iconSrc: '/icons/cs-002/step-02.svg',
         tint: 'mid',
       },
@@ -75,7 +85,7 @@ import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro
         number: '03',
         title: 'Contextual inquiry (N = 12)',
         description:
-          'Conducted 12 Contextual Design interviews and remote contextual inquiry into real household energy setups.',
+          'Conducted 12 interviews and remote contextual inquiry into real household energy setups.',
         iconSrc: '/icons/cs-002/step-03.svg',
         tint: 'light',
       },
@@ -91,7 +101,7 @@ import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro
         number: '05',
         title: 'Wireframes & testing',
         description:
-          'Two moderated think-aloud iterations (N = 5, N = 4) plus a Figma Make interactive calendar.',
+          'Two moderated think-aloud iterations (N = 5, N = 4) and an interactive calendar.',
         iconSrc: '/icons/cs-002/step-05.svg',
         tint: 'mid',
       },
@@ -145,7 +155,12 @@ import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro
         iconBg: '#fff1ec',
       },
     ]}
-    surveyNote="Process: auto-ethnography workshop + ~60 Amazon.de reviews."
+    surveyNote="Information collected through:"
+    surveyNoteItems={[
+      'auto-ethnography - used personal experiences to analyse cultural, social, political patterns.',
+      'amazon.de reviews - explored user satisfaction on the HA Green device.',
+      'survey - sent through multiple sources to collect survey data.',
+    ]}
     themesTitle="Contextual Inquiry & Themes"
     themes={[
       {
@@ -173,13 +188,16 @@ import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro
         description: 'Keep utility while cutting footprint.',
       },
     ]}
-    themesNote="Contextual Design (Beyer & Holtzblatt): 12 remote interviews + contextual inquiry observing physical home setups."
+    themesNote={[
+      'Contextual Design (Beyer & Holtzblatt): 12 remote interviews + contextual inquiry observing physical home setups.',
+      'Process: data collection, to affinity mapping, to thematic analysis.',
+    ]}
   />
 </CaseStudySection>
 
 <CaseStudySection eyebrow="02 — CONCEPTS & WIREFRAMES" heading="Translating Research into Dashboard Concepts">
   <ConceptShowcaseCard
-    pill="CONCEPT 1 • TIME, AUTOMATIONS & EQUIPMENT"
+    pill="CONCEPT 1 • ENERGY BREAKDOWN VISUALISATION • ITERATION 1 AND 2"
     pillTone="blue"
     title="Comparison Dashboard (kWh vs. Cost €)"
     highlights={[
@@ -190,59 +208,123 @@ import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro
       },
       {
         label: 'VISUALISATION MODES',
-        body: 'Switch between Absolute Values, Percentage, and Donut views depending on device count.',
+        body: 'Switch between Absolute Values, Percentage, and Donut views depending on preferred visualisation.',
         tone: 'subtle',
       },
       {
         label: 'OVERUSE HIGHLIGHTING',
-        body: 'Iteration 1 explored Red Zones for drill-down; Iteration 2 replaced them with baseline/target average lines to cut cognitive load.',
+        body: 'Iteration 1 explored red and green zones to highlight +/- usage; Iteration 2 retained only red zone but expanded with baseline/target average lines (left green zones optional).',
         tone: 'coral',
       },
     ]}
     primaryVisuals={[
       {
-        title: 'ABSOLUTE VALUE (kWh) — ha-c1-av-kwh.png',
-        caption: 'Most preferred chart for comparing device consumption',
+        title: 'ABSOLUTE VALUE (kWh)',
+        caption: 'Absolute Value (kWh): Most preferred chart for comparing device consumption.',
+        image: concept1AbsoluteKwh,
+        fit: 'contain',
+        format: 'png',
       },
       {
-        title: 'COST VIEW (€) — ha-c1-cost-euro.png',
-        caption: 'Directly addresses the finding that users prioritise cost over kWh',
+        title: 'COST VIEW (€)',
+        caption: 'Cost View (€): Directly addresses the finding that users prioritise cost over kWh.',
+        image: concept1AbsoluteCurrency,
+        fit: 'contain',
+        format: 'png',
       },
     ]}
     secondaryVisuals={[
-      { title: 'PERCENTAGE — ha-c1-perc-kwh.png' },
-      { title: 'DONUT — ha-c1-donut-kwh.png' },
-      { title: 'RED ZONE (ITER 1) — ha-c1-redzone-iter1.png' },
+      {
+        title: 'PERCENTAGE',
+        caption: 'Percentage (%): Relative share of energy consumption across devices.',
+        image: concept1Percentage,
+        fit: 'contain',
+        format: 'png',
+      },
+      {
+        title: 'DONUT',
+        caption: 'Donut View: Proportional breakdown of household energy usage.',
+        image: concept1Donut,
+        fit: 'contain',
+        format: 'png',
+      },
+      {
+        title: 'RED ZONE',
+        caption: 'Red Zone: Highlights excess usage as compared to previous period.',
+        image: concept1Redzone,
+        fit: 'contain',
+        format: 'png',
+      },
     ]}
   />
 
-  <ConceptShowcaseCard
-    pill="CONCEPT 1A • FLEXIBLE PERIOD SELECTION"
-    pillTone="blue"
-    title="Comparison Calendar"
-    singleVisual={{
-      title: 'INTERACTIVE CALENDAR PROTOTYPE — Figma Make',
-      caption: 'small-jolly-09458580.figma.site — Expanded time-period selector complementing Concept 1 & Concept 2',
-    }}
-  >
-    <p slot="description">
-      Home Assistant lacked a dedicated calendar for flexible time-period comparison; we proposed an expanded calendar selector to complement both dashboards and built an interactive prototype in Figma Make (<ExternalLink href="https://small-jolly-09458580.figma.site">small-jolly-09458580.figma.site</ExternalLink>).
-    </p>
-  </ConceptShowcaseCard>
+<ConceptShowcaseCard
+  pill="CONCEPT 1A • FLEXIBLE PERIOD SELECTION • ITERATION 1 AND 2"
+  pillTone="blue"
+  title="Comparison Calendar"
+  singleVisual={{
+    title: "INTERACTIVE CALENDAR PROTOTYPE",
+    caption:
+      "Interactive Figma Make calendar prototype — Expanded time-period selector for Concept 1",
+    image: concept1aCalendar,
+    fit: "contain",
+    format: "png",
+  }}
+>
+  <p slot="description">
+    Home Assistant lacked a dedicated calendar for flexible time-period
+    comparison; we proposed an expanded calendar selector to complement both
+    dashboards and built an interactive prototype in Figma Make.
+    <ExternalLink href="https://small-jolly-09458580.figma.site">
+      small-jolly-09458580.figma.site
+    </ExternalLink>
+  </p>
+</ConceptShowcaseCard>
+
+<ConceptShowcaseCard
+  pill="CONCEPT 2 • ALGORITHM-BASED FEEDBACK • ITERATION 1"
+  pillTone="teal"
+  title="Impact Dashboard (Compact vs. Detailed)"
+  description="Designed for less tech-savvy household members who find raw charts intimidating, offering algorithm-based feedback and future predictions across two methods: numeric-focused displays or plain-language detailed summaries."
+  primaryVisuals={[
+    {
+      title: "COMPACT INSIGHT CARDS",
+      caption:
+        "Compact Insight Cards: Quick numeric KPIs for energy independence and peak battery usage.",
+      image: concept2Compact,
+      fit: "contain",
+      format: "png",
+    },
+    {
+      title: "DETAILED INSIGHT CARDS",
+      caption:
+        "Detailed Insight Cards: Plain-language guidance for less technical household members.",
+      image: concept2Detailed,
+      fit: "contain",
+      format: "png",
+    },
+  ]}
+/>
 
   <ConceptShowcaseCard
-    pill="CONCEPT 2 • ALGORITHM-BASED FEEDBACK"
+    pill="CONCEPT 2 • ALGORITHM-BASED FEEDBACK • ITERATION 2"
     pillTone="teal"
-    title="Impact Dashboard (Compact vs. Detailed)"
-    description="Designed for less tech-savvy household members who find raw charts intimidating, offering algorithm-based feedback and future predictions across scannable Compact KPIs or plain-language Detailed summaries."
+    title="Impact Dashboard (Horizontal vs. Vertical)"
+    description="Discussion with OHF and participants from the first iteration led to assessing preferred ways to view insights on plain language in detailed format, either by a horizontal or vertical layout."
     primaryVisuals={[
       {
-        title: 'COMPACT INSIGHT CARDS — ha-c2-impact-compact.png',
-        caption: 'Quick numeric KPIs for energy independence & peak battery usage',
+        title: 'HORIZONTAL INSIGHT CARDS',
+        caption: 'Horizontal Insight Cards: Plain-language guidance on horizontal scrolling cards',
+        image: concept2Horizontal,
+        fit: 'contain',
+        format: 'png',
       },
       {
-        title: 'DETAILED INSIGHT CARDS — ha-c2-impact-detailed.png',
-        caption: 'Plain-language guidance for less technical household members',
+        title: 'VERTICAL INSIGHT CARDS',
+        caption: 'Vertical Insight Cards: Plain-language guidance laid on a long strip',
+        image: concept2Vertical,
+        fit: 'contain',
+        format: 'png',
       },
     ]}
   />
@@ -253,40 +335,66 @@ import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro
     <TradeoffCard
       title="Primary Energy Metric"
       conceptTag="CONCEPT 1"
-      alternativeLabel="Option A (Avoid):"
-      alternative="kWh-only charts"
-      recommendedLabel="Chosen:"
-      recommended="Toggle between kWh and Cost (€)"
-      rationale="Interviews showed users think in cost savings rather than kWh; supporting both serves beginners and power users."
+      recommendedLabel=""
+      recommended="Allow toggling between kWh and Cost (€)"
+      rationale="Interviews showed while most users think in cost savings, some find kWh useful; providing both allows users to compare usage and cost."
     />
 
     <TradeoffCard
       title="AI / LLM Decision Support"
       conceptTag="CONCEPT 1"
-      alternativeLabel="Option A (Avoid):"
+      alternativeLabel="Discussed:"
       alternative="Embed LLM assistant for recommendations"
       recommendedLabel="Chosen:"
       recommended="Exclude LLM in favour of rule-based insights"
-      rationale="Sending home energy data to external LLMs raised GDPR compliance and privacy concerns—critical for Home Assistant."
+      rationale="External LLMs raised GDPR compliance and privacy concerns; local LLM means more complexity. Hence, this feature is not a priority."
     />
 
     <TradeoffCard
       title="Insight Card Density"
       conceptTag="CONCEPT 2"
-      alternativeLabel="Option A (Avoid):"
-      alternative="Single fixed card format"
+      alternativeLabel="Discussed:"
+      alternative="Show only plain language insights (detailed), completely omitting numeric-based displays (compact)."
       recommendedLabel="Chosen:"
-      recommended="Compact vs. Detailed style switcher"
+      recommended="Surface both Compact and Detailed."
       rationale="Accommodates both number-oriented power users and less technical household members."
     />
+
   </TwoColumnGrid>
 </CaseStudySection>
 
 <CaseStudySection eyebrow="04 — TESTING & HANDOFF" heading="Iterations (N = 5 → N = 4) & OHF Roadmap">
-  <ImagePlaceholder
-    title="USABILITY TESTING — Images/CS-002/ha-usability-testing.png"
-    caption="Round 1 (N=5, greyscale) → Round 2 (N=4, colour + A/B Carousel vs. List) → OHF Handoff (30 Mar 2026)"
-    height="260px"
+  <MethodologySerpentine
+    class="cs-serpentine--testing"
+    heading="Testing & Iteration"
+    subheading="From greyscale wireframes to colour-coded prototypes, A/B layout validation, and OHF handoff."
+    arrowRightSrc="/icons/cs-002/testing-arrow-right.svg"
+    steps={[
+      {
+        number: '01',
+        title: 'Round 1 · Greyscale (N=5)',
+        description:
+          'Tested clickable greyscale prototypes in think-aloud sessions; revealed contrast issues and differences in how cultures interpret colour.',
+        iconSrc: '/icons/cs-002/testing-01.svg',
+        tint: 'slate',
+      },
+      {
+        number: '02',
+        title: 'Round 2 · Colour & A/B (N=4)',
+        description:
+          'Introduced HA colour coding, average reference lines, and A/B tested Impact Cards — Carousel preferred over Vertical List.',
+        iconSrc: '/icons/cs-002/testing-02.svg',
+        tint: 'light',
+      },
+      {
+        number: '03',
+        title: 'OHF Handoff · 30 Mar 2026',
+        description:
+          'Presented validated concepts, interactive calendar prototype, and evidence traceability to Open Home Foundation.',
+        iconSrc: '/icons/cs-002/testing-03.svg',
+        tint: 'dark',
+      },
+    ]}
   />
 
   <ProcessStageGrid
@@ -304,19 +412,19 @@ import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro
         stageLabel: 'CHANGE 02',
         title: 'Comparison Line Chart',
         description:
-          'Removed dense red zones on long ranges to cut cognitive load; added baseline/target average lines, hover summary tooltips, and optional green zones.',
+          'Added baseline/target average lines, and hover summary tooltips. Left green zones (showing lower energy use) optional, as for some users may feel motivated when success can be seen explicitly in energy savings.',
       },
       {
         stageLabel: 'CHANGE 03',
         title: 'Bar & Donut Charts',
         description:
-          'Aligned AV & Percentage zero-axes and explicit comparison periods. Validated Absolute Value as most preferred; Donuts were weak for cross-period comparison.',
+          'Aligned Absolute Values & Percentage zero-axes and explicit comparison periods. Validated Absolute Value as most preferred; Donuts were weak for cross-period comparison.',
       },
       {
         stageLabel: 'CHANGE 04',
-        title: 'Impact Cards (A/B Test)',
+        title: 'Impact Cards (Comparative Testing)',
         description:
-          'Fixed inconsistent units (% vs. kWh) and robotic copy. In Round 2 A/B testing, Carousel won over Vertical List; key numbers moved to the start of each line.',
+          'Fixed inconsistent units (% vs. kWh) and robotic copywriting. In Round 2 comparative usability testing, Carousel won over Vertical List; key numbers moved to the start of each line.',
       },
     ]}
   />
@@ -341,5 +449,6 @@ import ProcessStageGrid from '../../components/case-study/ProcessStageGrid.astro
         2. Test solar and dynamic-tariff edge cases with real household data.
       </p>
     </InfoCard>
+
   </TwoColumnGrid>
 </CaseStudySection>

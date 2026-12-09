@@ -1,5 +1,6 @@
 ---
-import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+import type { ImageMetadata } from 'astro';
+import MediaFrame from '../common/MediaFrame.astro';
 
 export interface ConceptHighlight {
   label: string;
@@ -10,7 +11,11 @@ export interface ConceptHighlight {
 export interface ConceptVisual {
   title: string;
   caption?: string;
-  imageSrc?: string;
+  image?: ImageMetadata;
+  fit?: 'cover' | 'contain';
+  format?: 'webp' | 'png' | 'avif' | 'jpeg';
+  preview?: boolean;
+  height?: string;
 }
 
 interface Props {
@@ -67,12 +72,18 @@ const {
     primaryVisuals && primaryVisuals.length > 0 && (
       <div class="cs-concept__grid-2">
         {primaryVisuals.map((v) => (
-          <ImagePlaceholder
-            title={v.title}
-            caption={v.caption ?? ''}
-            imageSrc={v.imageSrc}
-            height="320px"
-          />
+          <figure class="cs-concept__slot">
+            <MediaFrame
+              title={v.title}
+              caption={v.caption ?? ''}
+              image={v.image}
+              fit={v.fit}
+              format={v.format}
+              preview={v.preview}
+              height={v.height ?? '320px'}
+            />
+            {v.caption && <figcaption class="cs-concept__caption">{v.caption}</figcaption>}
+          </figure>
         ))}
       </div>
     )
@@ -82,12 +93,18 @@ const {
     secondaryVisuals && secondaryVisuals.length > 0 && (
       <div class="cs-concept__grid-3">
         {secondaryVisuals.map((v) => (
-          <ImagePlaceholder
-            title={v.title}
-            caption={v.caption ?? ''}
-            imageSrc={v.imageSrc}
-            height="240px"
-          />
+          <figure class="cs-concept__slot">
+            <MediaFrame
+              title={v.title}
+              caption={v.caption ?? ''}
+              image={v.image}
+              fit={v.fit}
+              format={v.format}
+              preview={v.preview}
+              height={v.height ?? '240px'}
+            />
+            {v.caption && <figcaption class="cs-concept__caption">{v.caption}</figcaption>}
+          </figure>
         ))}
       </div>
     )
@@ -95,11 +112,14 @@ const {
 
   {
     singleVisual && (
-      <ImagePlaceholder
+      <MediaFrame
         title={singleVisual.title}
         caption={singleVisual.caption ?? ''}
-        imageSrc={singleVisual.imageSrc}
-        height="280px"
+        image={singleVisual.image}
+        fit={singleVisual.fit}
+        format={singleVisual.format}
+        preview={singleVisual.preview}
+        height={singleVisual.height ?? '280px'}
       />
     )
   }
@@ -229,6 +249,24 @@ const {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--spacing-xl);
+  }
+
+  .cs-concept__slot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .cs-concept__caption {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-muted);
+    text-align: center;
+    width: 100%;
   }
 
   @media (max-width: 960px) {

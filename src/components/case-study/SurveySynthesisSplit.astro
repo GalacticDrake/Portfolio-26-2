@@ -28,9 +28,10 @@ interface Props {
   bars: SurveyBar[];
   insights: SurveyInsight[];
   surveyNote: string;
+  surveyNoteItems?: string[];
   themesTitle: string;
   themes: SynthesisTheme[];
-  themesNote: string;
+  themesNote: string | string[];
 }
 
 const {
@@ -38,10 +39,13 @@ const {
   bars,
   insights,
   surveyNote,
+  surveyNoteItems,
   themesTitle,
   themes,
   themesNote,
 } = Astro.props;
+
+const themeNotes = Array.isArray(themesNote) ? themesNote : [themesNote];
 ---
 
 <div class="cs-research-split">
@@ -86,7 +90,18 @@ const {
 
     <div class="cs-survey-divider" aria-hidden="true"></div>
 
-    <p class="cs-survey-note">{surveyNote}</p>
+    <div class="cs-survey-note-block">
+      <p class="cs-survey-note">{surveyNote}</p>
+      {
+        surveyNoteItems && surveyNoteItems.length > 0 && (
+          <ol class="cs-survey-note-list">
+            {surveyNoteItems.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ol>
+        )
+      }
+    </div>
   </article>
 
   <!-- Right: Contextual Inquiry & Themes Card -->
@@ -113,7 +128,7 @@ const {
       }
     </div>
 
-    <p class="cs-themes-note">{themesNote}</p>
+    {themeNotes.map((note) => <p class="cs-themes-note">{note}</p>)}
   </article>
 </div>
 
@@ -250,6 +265,16 @@ const {
     font-size: 12px;
     line-height: 18px;
     color: var(--ink-muted);
+  }
+
+  .cs-survey-note-list {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--ink-muted);
+    margin: 0;
+    padding-left: 18px;
   }
 
   .cs-themes-row {

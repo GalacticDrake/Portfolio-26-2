@@ -1,0 +1,211 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title?: string;
+  caption: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  fit?: 'cover' | 'contain';
+  format?: 'webp' | 'png' | 'avif' | 'jpeg';
+  preview?: boolean;
+  height?: string;
+  class?: string;
+}
+
+const {
+  title = 'IMAGE SLOT',
+  caption,
+  image,
+  imageAlt = caption,
+  fit = 'cover',
+  format = 'webp',
+  preview = true,
+  height,
+  class: className = '',
+} = Astro.props;
+---
+
+{
+  image ? (
+    preview ? (
+      <button
+        type="button"
+        class:list={['visual-slot visual-slot--filled visual-slot--trigger', className]}
+        style={height ? `height: ${height};` : undefined}
+        data-lightbox-item
+        data-lightbox-title={caption || title}
+        aria-label={`Preview image: ${caption || title}`}
+      >
+        <Image
+          src={image}
+          alt={imageAlt}
+          class:list={['visual-slot__img', height === 'auto' && 'visual-slot__img--auto']}
+          style={`object-fit: ${fit};`}
+          format={format}
+          loading="lazy"
+        />
+      </button>
+    ) : (
+      <div
+        class:list={['visual-slot visual-slot--filled', className]}
+        style={height ? `height: ${height};` : undefined}
+      >
+        <Image
+          src={image}
+          alt={imageAlt}
+          class:list={['visual-slot__img', height === 'auto' && 'visual-slot__img--auto']}
+          style={`object-fit: ${fit};`}
+          format={format}
+          loading="lazy"
+        />
+      </div>
+    )
+  ) : (
+    <div
+      class:list={['visual-slot visual-slot--empty', className]}
+      style={height ? `height: ${height};` : undefined}
+    >
+      <p class="visual-slot__title">{title}</p>
+      <p class="visual-slot__caption">{caption}</p>
+    </div>
+  )
+}
+
+<style>
+  .visual-slot {
+    width: 100%;
+    height: 464px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .visual-slot--filled {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+  }
+
+  .visual-slot--trigger {
+    position: relative;
+    padding: var(--stroke-thin);
+    border: none;
+    cursor: pointer;
+    display: block;
+    text-align: inherit;
+    background-color: var(--border-hairline);
+  }
+
+  .visual-slot--trigger::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 200%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+    background: conic-gradient(
+      from 0deg,
+      var(--accent-primary) 0deg,
+      var(--accent-hover) 90deg,
+      transparent 160deg,
+      transparent 280deg,
+      var(--accent-primary) 360deg
+    );
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Disabled for now; restore opacity: 1 + animation to re-enable rotating hover border. */
+  /* .visual-slot--trigger:hover::before,
+  .visual-slot--trigger:focus-visible::before {
+    opacity: 1;
+    animation: media-border-spin 2.6s linear infinite;
+  } */
+
+  .visual-slot--trigger .visual-slot__img {
+    border-radius: calc(var(--radius-lg) - var(--stroke-thin));
+    background-color: var(--surface-elevated);
+  }
+
+  .visual-slot--trigger:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  @keyframes media-border-spin {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .visual-slot--trigger:hover::before,
+    .visual-slot--trigger:focus-visible::before {
+      animation: none;
+    }
+  }
+
+  .visual-slot__img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .visual-slot__img--auto {
+    height: auto;
+  }
+
+  .visual-slot--empty {
+    background-color: var(--cs-placeholder-bg, #e5e7eb);
+    border: 1.5px dashed var(--cs-placeholder-border, #6b7280);
+    padding: var(--spacing-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    text-align: center;
+    color: var(--ink-muted);
+  }
+
+  .visual-slot__title {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  .visual-slot__caption {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  @media (max-width: 960px) {
+    .visual-slot {
+      height: 220px;
+      border-radius: 20px;
+    }
+
+    .visual-slot--empty {
+      padding: var(--spacing-xl);
+    }
+
+    .visual-slot__title,
+    .visual-slot__caption {
+      font-size: 13px;
+    }
+  }
+</style>

@@ -6,7 +6,7 @@ import { siteConfig } from '../../data/home';
 <footer class="site-footer">
   <PageContainer class="site-footer__inner">
     <div class="site-footer__brand">
-      <p class="site-footer__name">{siteConfig.brandName}</p>
+      <a href="/" class="site-footer__name" aria-label="Return to homepage">{siteConfig.brandName}</a>
       <p class="site-footer__tagline">{siteConfig.footerTagline}</p>
     </div>
 
@@ -75,6 +75,18 @@ import { siteConfig } from '../../data/home';
     font-size: 26px;
     line-height: 26px;
     color: var(--ink-on-accent);
+    text-decoration: none;
+    transition: opacity 150ms ease;
+  }
+
+  .site-footer__name:hover {
+    opacity: 0.85;
+  }
+
+  .site-footer__name:focus-visible {
+    outline: 2px solid var(--ink-on-accent);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 
   .site-footer__tagline {

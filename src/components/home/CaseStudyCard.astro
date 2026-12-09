@@ -2,7 +2,7 @@
 import type { CaseStudySummary } from '../../data/home';
 import TagPill from '../common/TagPill.astro';
 import Button from '../common/Button.astro';
-import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+import MediaFrame from '../common/MediaFrame.astro';
 
 interface Props {
   study: CaseStudySummary;
@@ -52,10 +52,11 @@ const { study } = Astro.props;
   </div>
 
   <div class="case-card__visual">
-    <ImagePlaceholder
+    <MediaFrame
       title={study.imageSizeLabel}
       caption={study.imageCaption}
-      imageSrc={study.imageSrc}
+      image={study.image}
+      preview={study.imagePreview}
     />
   </div>
 </article>

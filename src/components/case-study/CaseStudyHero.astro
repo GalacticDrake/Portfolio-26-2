@@ -1,7 +1,8 @@
 ---
+import type { ImageMetadata } from 'astro';
 import PageContainer from '../layout/PageContainer.astro';
 import MetadataStrip from './MetadataStrip.astro';
-import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+import MediaFrame from '../common/MediaFrame.astro';
 
 interface Props {
   title: string;
@@ -11,7 +12,8 @@ interface Props {
   heroVisual: {
     title: string;
     caption: string;
-    imageSrc?: string;
+    image?: ImageMetadata;
+    preview?: boolean;
   };
 }
 
@@ -20,7 +22,7 @@ const { title, subtitle, tags, metadata, heroVisual } = Astro.props;
 
 <section class="cs-hero">
   <PageContainer class="cs-hero__inner">
-    <a href="/" class="cs-hero__back">← Back to Portfolio</a>
+    <a href="/#case-studies" class="cs-hero__back">← Back to Portfolio</a>
 
     <div class="cs-hero__title-block">
       <div class="cs-hero__tags">
@@ -39,10 +41,11 @@ const { title, subtitle, tags, metadata, heroVisual } = Astro.props;
 
     <MetadataStrip items={metadata} />
 
-    <ImagePlaceholder
+    <MediaFrame
       title={heroVisual.title}
       caption={heroVisual.caption}
-      imageSrc={heroVisual.imageSrc}
+      image={heroVisual.image}
+      preview={heroVisual.preview}
       class="cs-hero__visual"
     />
   </PageContainer>

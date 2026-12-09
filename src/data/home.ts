@@ -1,3 +1,8 @@
+import type { ImageMetadata } from "astro";
+import cuddlesCardThumb from "../assets/images/cs-001/card-thumb.png";
+import haGreenCardThumb from "../assets/images/cs-002/card-thumb.png";
+import osirisCardThumb from "../assets/images/dc-001/card-thumb.png";
+
 export interface ContactLink {
   label: string;
   href: string;
@@ -19,7 +24,8 @@ export interface CaseStudySummary {
   metrics?: CaseStudyMetric[];
   imageCaption: string;
   imageSizeLabel?: string;
-  imageSrc?: string;
+  image?: ImageMetadata;
+  imagePreview?: boolean;
 }
 
 export interface StrengthItem {
@@ -68,8 +74,9 @@ export const caseStudiesSectionData = {
       tags: ["UX AUDIT", "MOBILE", "AI WORKFLOW"],
       summary:
         "Solo UX audit of Clavis Data's AI-built app for couples across 13 Android journeys, turning 81 observations into 15 prioritised findings and Figma flows.",
-      imageSizeLabel: "IMAGE PLACEHOLDER (560 × 464)",
-      imageCaption: "Cuddles Android Audit & Figma Before/After Flows",
+      imageSizeLabel: "IMAGE PLACEHOLDER",
+      imageCaption: "Cuddles Android Audit Cover",
+      image: cuddlesCardThumb,
     },
     {
       slug: "home-assistant-green",
@@ -83,8 +90,9 @@ export const caseStudiesSectionData = {
         { value: "12", label: "CONTEXTUAL INQUIRIES" },
         { value: "2", label: "USABILITY ROUNDS" },
       ],
-      imageSizeLabel: "IMAGE PLACEHOLDER (560 × 464)",
+      imageSizeLabel: "IMAGE PLACEHOLDER",
       imageCaption: "Home Assistant Green Hardware & Energy Dashboard Concepts",
+      image: haGreenCardThumb,
     },
     {
       slug: "osiris",
@@ -93,9 +101,10 @@ export const caseStudiesSectionData = {
       tags: ["DESIGN CHALLENGE", "ENTERPRISE", "AI WORKFLOW"],
       summary:
         "In a 28-hour hackathon, I refined AI-drafted layouts in Figma, natively designed the Osiris AI assistant, and wired an 18-screen enterprise inventory prototype—earning Team Pixlay 3rd Prize.",
-      imageSizeLabel: "IMAGE PLACEHOLDER (560 × 464)",
+      imageSizeLabel: "IMAGE PLACEHOLDER",
       imageCaption:
         "Osiris Enterprise Inventory Desktop UI & Osiris AI Prototype",
+      image: osirisCardThumb,
     },
   ] satisfies CaseStudySummary[],
 };
