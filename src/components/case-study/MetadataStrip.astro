@@ -4,21 +4,50 @@ interface MetadataItem {
   value: string;
 }
 
-interface Props {
-  items: MetadataItem[];
+interface BrandColor {
+  label: string;
+  token: string;
+  hex: string;
 }
 
-const { items } = Astro.props;
+interface Props {
+  items: MetadataItem[];
+  brandColors?: BrandColor[];
+}
+
+const { items, brandColors } = Astro.props;
+const ratios = [3, 2, 1];
 ---
 
 <div class="cs-meta-strip">
+  <div class="cs-meta-strip__grid">
+    {
+      items.map((item) => (
+        <div class="cs-meta-strip__item">
+          <p class="cs-meta-strip__label">{item.label}</p>
+          <p class="cs-meta-strip__value">{item.value}</p>
+        </div>
+      ))
+    }
+  </div>
+
   {
-    items.map((item) => (
-      <div class="cs-meta-strip__item">
-        <p class="cs-meta-strip__label">{item.label}</p>
-        <p class="cs-meta-strip__value">{item.value}</p>
+    brandColors && brandColors.length === 3 && (
+      <div class="cs-brand-bar" role="group" aria-label="Brand colour palette">
+        {brandColors.map((color, idx) => (
+          <div
+            class="cs-brand-bar__swatch"
+            style={`flex: ${ratios[idx]} 1 0; background-color: var(${color.token});`}
+            tabindex="0"
+            aria-label={`${color.label}: ${color.hex}`}
+          >
+            <span class="cs-brand-bar__tooltip" aria-hidden="true">
+              {color.label}: {color.hex}
+            </span>
+          </div>
+        ))}
       </div>
-    ))
+    )
   }
 </div>
 
@@ -29,6 +58,13 @@ const { items } = Astro.props;
     border: var(--stroke-thin) solid var(--border-hairline);
     border-radius: 20px;
     padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .cs-meta-strip__grid {
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--spacing-xl);
@@ -59,15 +95,70 @@ const { items } = Astro.props;
     color: var(--ink-primary);
   }
 
+  .cs-brand-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+  }
+
+  .cs-brand-bar__swatch {
+    position: relative;
+    height: 10px;
+    cursor: pointer;
+    transition: filter 150ms ease;
+  }
+
+  .cs-brand-bar__swatch:first-child {
+    border-radius: 4px 0 0 4px;
+  }
+
+  .cs-brand-bar__swatch:last-child {
+    border-radius: 0 4px 4px 0;
+  }
+
+  .cs-brand-bar__swatch:hover,
+  .cs-brand-bar__swatch:focus-visible {
+    filter: brightness(1.06);
+    outline: none;
+  }
+
+  .cs-brand-bar__tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) translateY(2px);
+    background-color: var(--ink-primary);
+    color: var(--surface-elevated);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    padding: 4px 8px;
+    border-radius: 6px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease, transform 150ms ease;
+    z-index: 5;
+  }
+
+  .cs-brand-bar__swatch:hover .cs-brand-bar__tooltip,
+  .cs-brand-bar__swatch:focus-visible .cs-brand-bar__tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
   @media (max-width: 960px) {
-    .cs-meta-strip {
+    .cs-meta-strip__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--spacing-base);
     }
   }
 
   @media (max-width: 540px) {
-    .cs-meta-strip {
+    .cs-meta-strip__grid {
       grid-template-columns: 1fr;
     }
   }

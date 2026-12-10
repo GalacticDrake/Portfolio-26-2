@@ -205,6 +205,21 @@
   --cs-status-alert-ink: #d92d20;
   --cs-placeholder-bg: #eef2f7;
   --cs-placeholder-border: #cbd5e1;
+  --cs-serp-bg: #eff6ff;
+  --cs-serp-border: #e2e8f0;
+  --cs-serp-title: #0f172a;
+  --cs-serp-sub: #1e293b;
+  --cs-serp-num: #1d4ed8;
+  --cs-serp-desc: #475569;
+  --cs-serp-card-bg: #ffffff;
+  --cs-serp-card-border: #d8e2eb;
+  --cs-serp-art-light: #eff6ff;
+  --cs-serp-art-mid: #eff6ff;
+  --cs-serp-art-dark: #0f172a;
+  --cs-serp-dark-bg: #1e293b;
+  --cs-serp-dark-num: #93c5fd;
+  --cs-serp-dark-title: #ffffff;
+  --cs-serp-dark-desc: #cbd5e1;
 
   /* DC-001 Footer Tokens */
   --footer-bg: #1e293b;

@@ -9,15 +9,17 @@ interface Props {
   subtitle: string;
   tags: string[];
   metadata: { label: string; value: string }[];
+  brandColors?: { label: string; token: string; hex: string }[];
   heroVisual: {
     title: string;
     caption: string;
     image?: ImageMetadata;
     preview?: boolean;
+    fit?: 'cover' | 'contain';
   };
 }
 
-const { title, subtitle, tags, metadata, heroVisual } = Astro.props;
+const { title, subtitle, tags, metadata, brandColors, heroVisual } = Astro.props;
 ---
 
 <section class="cs-hero">
@@ -39,13 +41,14 @@ const { title, subtitle, tags, metadata, heroVisual } = Astro.props;
       <p class="cs-hero__subtitle">{subtitle}</p>
     </div>
 
-    <MetadataStrip items={metadata} />
+    <MetadataStrip items={metadata} brandColors={brandColors} />
 
     <MediaFrame
       title={heroVisual.title}
       caption={heroVisual.caption}
       image={heroVisual.image}
       preview={heroVisual.preview}
+      fit={heroVisual.fit}
       class="cs-hero__visual"
     />
   </PageContainer>

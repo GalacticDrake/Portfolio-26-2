@@ -8,6 +8,7 @@ const caseStudies = defineCollection({
       theme: z.enum(['cs-001', 'cs-002', 'dc-001']),
       title: z.string(),
       subtitle: z.string(),
+      completedDate: z.string().optional(),
       tags: z.array(z.string()),
       metadata: z
         .array(
@@ -17,11 +18,22 @@ const caseStudies = defineCollection({
           })
         )
         .length(4),
+      brandColors: z
+        .array(
+          z.object({
+            label: z.string(),
+            token: z.string(),
+            hex: z.string(),
+          })
+        )
+        .length(3)
+        .optional(),
       heroVisual: z.object({
         title: z.string(),
         caption: z.string(),
         image: image().optional(),
         preview: z.boolean().optional(),
+        fit: z.enum(['cover', 'contain']).optional(),
       }),
       tldr: z.object({
         eyebrow: z.string().default('AT A GLANCE'),

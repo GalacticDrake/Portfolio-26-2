@@ -2,6 +2,7 @@
 theme: dc-001
 title: "Protothon 2026 — Osiris Enterprise Inventory Management System"
 subtitle: "Refining AI-generated layouts, natively designing the Osiris AI assistant, and wiring an 18-screen enterprise inventory prototype in a 28-hour online UX hackathon."
+completedDate: "2026-05-03"
 tags:
   - "3RD PRIZE — ENTERPRISE TRACK"
   - "DESIGN CHALLENGE"
@@ -14,10 +15,21 @@ metadata:
   - label: "AWARD & PLATFORM"
     value: "3rd Prize (Enterprise Track) · Desktop Web App (Enterprise SaaS)"
   - label: "TOOLS & AI"
-    value: "Figma, Google Stitch (initial UI generation), Obsidian"
+    value: "Figma, Google Stitch (initial UI generation)"
+brandColors:
+  - label: "Primary Colour"
+    token: "--accent-primary"
+    hex: "#2563EB"
+  - label: "Secondary Colour"
+    token: "--cs-dark-surface"
+    hex: "#1E293B"
+  - label: "Tertiary Colour"
+    token: "--cs-accent-orange"
+    hex: "#E35E1E"
 heroVisual:
-  title: "HERO VISUAL PLACEHOLDER"
+  title: "HERO VISUAL"
   caption: "Osiris Enterprise IMS — Clickable 18-Screen Figma Prototype & Osiris AI Screens"
+  image: "../../assets/images/dc-001/hero.png"
 tldr:
   eyebrow: "AT A GLANCE"
   heading: "Overview"
@@ -32,11 +44,11 @@ tldr:
       label: "Hackathon Sprint"
   summary:
     - label: "THE CHALLENGE"
-      body: "Competed in Protothon 2026 (DubsTech & Design Buddies' ~28-hour online UX hackathon) under the Enterprise Track, designing a desktop operations tool for large organisations."
+      body: "Competed in Protothon 2026 (DubsTech & Design Buddies' ~28-hour online UX hackathon) under the Enterprise Track, designing an enterprise solution for efficient tracking, targeting large organisations."
     - label: "THE PROBLEM"
-      body: "How might we design an equipment Inventory Management System (Osiris) that integrates rapid barcode/QR check-in and check-out with clear custodian tracking and incident reporting?"
+      body: "How might we design an equipment Inventory Management System (IMS) that integrates rapid barcode/QR check-in and check-out with personnel tracking and incident reporting?"
     - label: "MY ROLE (TEAM PIXLAY, 3 DESIGNERS)"
-      body: "Owned Figma refinement (resizing layouts and rewriting nonsensical AI-generated copy), end-to-end prototype wiring (18 screens across 7 sections), and natively designing Osiris AI."
+      body: "Refined Figma wireframes (resized layouts and tuned AI-generated copy), end-to-end prototype wiring (18 screens across 7 sections), and natively designing Osiris AI."
     - label: "KEY OUTCOME"
       body: "Awarded 3rd Prize (Enterprise Track)—delivering a clickable 18-screen Figma prototype and walkthrough slide deck within 28 hours."
 ---
@@ -44,12 +56,16 @@ tldr:
 import CaseStudySection from "../../components/case-study/CaseStudySection.astro";
 import TwoColumnGrid from "../../components/case-study/TwoColumnGrid.astro";
 import InfoCard from "../../components/case-study/InfoCard.astro";
-import MediaFrame from "../../components/common/MediaFrame.astro";
 import ContextRequirementsSplit from "../../components/case-study/ContextRequirementsSplit.astro";
-import ProcessStageGrid from "../../components/case-study/ProcessStageGrid.astro";
+import MethodologySerpentine from "../../components/case-study/MethodologySerpentine.astro";
 import ModuleCard from "../../components/case-study/ModuleCard.astro";
 import ConceptShowcaseCard from "../../components/case-study/ConceptShowcaseCard.astro";
 import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
+import module1Img from "../../assets/images/dc-001/module-1.png";
+import module2Img from "../../assets/images/dc-001/module-2.png";
+import module3Img from "../../assets/images/dc-001/module-3.png";
+import module4Img from "../../assets/images/dc-001/module-4.png";
+import module5Img from "../../assets/images/dc-001/module-5.png";
 
 <CaseStudySection eyebrow="01 — CONTEXT & SPRINT PROCESS" heading="Hybrid AI-Assisted + Manual Craft Workflow">
   <ContextRequirementsSplit
@@ -83,7 +99,7 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
     ownershipTitle="Role Distribution"
     ownerships={[
       {
-        pill: 'MY ROLE',
+        pill: 'My Role',
         pillBg: '#dbeafe',
         pillColor: '#1d4ed8',
         iconSrc: '/icons/dc-001/role-me.svg',
@@ -94,7 +110,7 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
         ],
       },
       {
-        pill: 'ASSISTED ROLE',
+        pill: 'Assisted Role',
         pillBg: '#f1f5f9',
         pillColor: '#475569',
         iconSrc: '/icons/dc-001/role-team.svg',
@@ -107,39 +123,44 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
     ]}
   />
 
-<MediaFrame
-  title="SPRINT PROCESS DIAGRAM — Images/DC-001/osiris-design-process.png"
-  caption="28-hour sprint: Requirement alignment → Google Stitch wireframing → Figma refinement & native Osiris AI → 18-screen wiring"
-  height="260px"
-/>
-
-  <ProcessStageGrid
-    heading="28-Hour AI-Augmented Sprint Breakdown"
-    subheading="Balancing rapid AI generation in Google Stitch with manual Figma refinement and native interaction design."
-    stages={[
+  <MethodologySerpentine
+    heading="Sprint Process"
+    subheading="A 28-hour AI-augmented sprint for Osiris Enterprise IMS, from discovery to submission."
+    arrowRightSrc="/icons/dc-001/sprint-arrow-right.svg"
+    arrowDownSrc="/icons/dc-001/sprint-arrow-down.svg"
+    arrowLeftSrc="/icons/dc-001/sprint-arrow-left.svg"
+    steps={[
       {
-        stageLabel: 'STAGE 01',
-        title: 'Discovery & Design Direction',
+        number: '01',
+        title: 'Discovery & Alignment',
         description:
-          'Gathered and reviewed hackathon requirements, aligned on Enterprise IMS scope, and defined brand colours and visual direction.',
+          'Aligned on Enterprise IMS requirements: rapid scan check-in/out, custodian tracking, and incident reporting, and brand direction.',
+        iconSrc: '/icons/dc-001/sprint-01.svg',
+        tint: 'light',
       },
       {
-        stageLabel: 'STAGE 02',
-        title: 'Rapid AI Wireframing (Google Stitch)',
+        number: '02',
+        title: 'AI Wireframing (Google Stitch)',
         description:
-          'Teammates used Google Stitch to quickly draft initial Enterprise IMS wireframes, dashboards, and form layouts from structured prompts.',
+          'Teammates used structured prompts in Google Stitch to rapidly draft initial enterprise dashboards, tables, and form layouts.',
+        iconSrc: '/icons/dc-001/sprint-02.svg',
+        tint: 'light',
       },
       {
-        stageLabel: 'STAGE 03',
-        title: 'Figma Refinement & Native Osiris AI',
+        number: '03',
+        title: 'Figma Refinement & Osiris AI',
         description:
-          'Resized mismatched AI layouts, rewrote unclear placeholder copy, unified the navigation shell, and natively designed Osiris AI when Stitch credits ran low.',
+          'AI wireframes are brought over to Figma; then manually resized AI layouts, rewrote unclear copy, unified navigation, and natively designed the Osiris AI assistant screens in Figma.',
+        iconSrc: '/icons/dc-001/sprint-03.svg',
+        tint: 'light',
       },
       {
-        stageLabel: 'STAGE 04',
-        title: '18-Screen Prototype Wiring & Pitch',
+        number: '04',
+        title: 'Prototype Wiring & Pitch',
         description:
-          'Connected 18 screens across 7 functional groups into an interactive prototype paired with the walkthrough deck.',
+          'Connected 18 screens across 7 functional groups into an interactive prototype and pitch deck.',
+        iconSrc: '/icons/dc-001/sprint-04.svg',
+        tint: 'dark',
       },
     ]}
   />
@@ -151,28 +172,40 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
       moduleLabel="MODULE 01"
       title="Admin Overview & Priority Alerts"
       description="Display operational KPIs (Total Assets, In Use, Under Maintenance, Overdue) alongside an expandable events drawer so operators can act immediately (Notify, Log Return, Onboard)."
-      visualTitle="PROTOTYPE SCREEN — Admin Overview & Events Drawer"
+      visualTitle="Admin Overview & Events Drawer"
+      image={module1Img}
+      fit="contain"
+      format="png"
     />
 
     <ModuleCard
       moduleLabel="MODULE 02"
       title="Live Processing (Single & Batch Scan)"
       description="Dedicated scan-first workflow with a Single / Batch toggle, an Item Not Found recovery state (Add to Inventory), and a three-part checkout builder (Active Scan Cart → Recipient Auth → Session Terms)."
-      visualTitle="PROTOTYPE SCREEN — Single / Batch Scan & Checkout Builder"
+      visualTitle="Single / Batch Scan & Checkout Builder"
+      image={module2Img}
+      fit="contain"
+      format="png"
     />
 
     <ModuleCard
       moduleLabel="MODULE 03"
       title="Asset Catalogue & Table Processing"
       description="Filterable equipment table paired with a detailed Asset Description view (integrity status, Message Custodian / Log Return / Log Damage, chronological Custody Timeline) and multi-select processing."
-      visualTitle="PROTOTYPE SCREEN — 320-Item Catalogue & Custody Timeline"
+      visualTitle="320-Item Catalogue & Custody Timeline"
+      image={module3Img}
+      fit="contain"
+      format="png"
     />
 
     <ModuleCard
       moduleLabel="MODULE 04"
       title="Custodian Registry & Incident Control"
       description="Searchable personnel directory with assigned item counts and per-user Custody History modal, plus a guided 3-step Incident Control report (01 Asset Identification, 02 Severity, 03 Incident Log)."
-      visualTitle="PROTOTYPE SCREEN — Custodian Registry & 3-Step Incident Flow"
+      visualTitle="Custodian Registry & 3-Step Incident Flow"
+      image={module4Img}
+      fit="contain"
+      format="png"
     />
 
   </TwoColumnGrid>
@@ -183,8 +216,12 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
     title="Osiris AI (Beta) — Floating Assistant"
     description="A feature built natively in Figma (Google Stitch credits ran low) to offer a speedier and more efficient alternative over tedious data entry: operators can upload a QR code photo + prompt to onboard an item, or drop a stock.csv file to generate editable batch cards (Confirm / Cancel)."
     singleVisual={{
-      title: 'NATIVE FIGMA CONCEPT — Osiris AI (Beta)',
+      title: 'Osiris AI (Beta)',
       caption: 'QR photo + prompt onboarding & stock.csv batch card generation',
+      image: module5Img,
+      fit: 'contain',
+      format: 'png',
+      height: '600px',
     }}
   />
 </CaseStudySection>
