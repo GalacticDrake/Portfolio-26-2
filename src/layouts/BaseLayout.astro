@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/global.css';
+import ImageLightbox from '../components/common/ImageLightbox.astro';
 
 interface Props {
   title?: string;
@@ -32,5 +33,6 @@ const {
   </head>
   <body>
     <slot />
+    <ImageLightbox />
   </body>
 </html>

@@ -1,5 +1,6 @@
 ---
-import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+import type { ImageMetadata } from 'astro';
+import MediaFrame from '../common/MediaFrame.astro';
 
 interface Props {
   moduleLabel: string;
@@ -7,7 +8,11 @@ interface Props {
   description: string;
   visualTitle: string;
   visualCaption?: string;
-  imageSrc?: string;
+  image?: ImageMetadata;
+  fit?: 'cover' | 'contain';
+  format?: 'webp' | 'png' | 'avif' | 'jpeg';
+  preview?: boolean;
+  height?: string;
 }
 
 const {
@@ -16,7 +21,11 @@ const {
   description,
   visualTitle,
   visualCaption = '',
-  imageSrc,
+  image,
+  fit,
+  format,
+  preview,
+  height = '240px',
 } = Astro.props;
 ---
 
@@ -28,11 +37,14 @@ const {
 
   <p class="cs-module-card__desc">{description}</p>
 
-  <ImagePlaceholder
+  <MediaFrame
     title={visualTitle}
     caption={visualCaption}
-    imageSrc={imageSrc}
-    height="240px"
+    image={image}
+    fit={fit}
+    format={format}
+    preview={preview}
+    height={height}
   />
 </article>
 

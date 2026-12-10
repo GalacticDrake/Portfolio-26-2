@@ -28,9 +28,11 @@ interface Props {
   bars: SurveyBar[];
   insights: SurveyInsight[];
   surveyNote: string;
+  surveyNoteItems?: string[];
   themesTitle: string;
   themes: SynthesisTheme[];
-  themesNote: string;
+  themesNote: string | string[];
+  footnote?: string;
 }
 
 const {
@@ -38,13 +40,18 @@ const {
   bars,
   insights,
   surveyNote,
+  surveyNoteItems,
   themesTitle,
   themes,
   themesNote,
+  footnote,
 } = Astro.props;
+
+const themeNotes = Array.isArray(themesNote) ? themesNote : [themesNote];
 ---
 
-<div class="cs-research-split">
+<div class="cs-research-block">
+  <div class="cs-research-split">
   <!-- Left: Survey Motivations Card -->
   <article class="cs-survey-card">
     <h3 class="cs-research-card__title">{surveyTitle}</h3>
@@ -86,7 +93,18 @@ const {
 
     <div class="cs-survey-divider" aria-hidden="true"></div>
 
-    <p class="cs-survey-note">{surveyNote}</p>
+    <div class="cs-survey-note-block">
+      <p class="cs-survey-note">{surveyNote}</p>
+      {
+        surveyNoteItems && surveyNoteItems.length > 0 && (
+          <ol class="cs-survey-note-list">
+            {surveyNoteItems.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ol>
+        )
+      }
+    </div>
   </article>
 
   <!-- Right: Contextual Inquiry & Themes Card -->
@@ -113,11 +131,34 @@ const {
       }
     </div>
 
-    <p class="cs-themes-note">{themesNote}</p>
+    {themeNotes.map((note) => <p class="cs-themes-note">{note}</p>)}
   </article>
+  </div>
+
+  {
+    footnote && (
+      <p class="cs-research-footnote">
+        <strong>*</strong> {footnote}
+      </p>
+    )
+  }
 </div>
 
 <style>
+  .cs-research-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-base);
+    width: 100%;
+  }
+
+  .cs-research-footnote {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--ink-muted);
+  }
   .cs-research-split {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -250,6 +291,16 @@ const {
     font-size: 12px;
     line-height: 18px;
     color: var(--ink-muted);
+  }
+
+  .cs-survey-note-list {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--ink-muted);
+    margin: 0;
+    padding-left: 18px;
   }
 
   .cs-themes-row {

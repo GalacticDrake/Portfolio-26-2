@@ -2,6 +2,7 @@
 theme: cs-001
 title: "Cuddles — Auditing & Fixing an AI-Built Couples App"
 subtitle: "An external UX evaluation of Clavis Data's AI-built Android app for couples—turning 81 observations across 13 user journeys into 15 prioritised findings and annotated Figma redesigns."
+completedDate: "2026-11-26"
 tags:
   - "UX AUDIT & REDESIGN"
   - "MOBILE (ANDROID)"
@@ -15,9 +16,20 @@ metadata:
     value: "Android (Oppo A57, Samsung Galaxy A35, Mumuplayer) — v1.17.3 / v1.18.2"
   - label: "TOOLS & LENSES"
     value: "Figma, Obsidian, Antigravity · Nielsen's 10 Heuristics, MD3 & WCAG 2.2"
+brandColors:
+  - label: "Primary Colour"
+    token: "--accent-primary"
+    hex: "#50654E"
+  - label: "Secondary Colour"
+    token: "--cs-oat-400"
+    hex: "#C9AE88"
+  - label: "Tertiary Colour"
+    token: "--cs-accent-fox"
+    hex: "#D97841"
 heroVisual:
-  title: "HERO VISUAL PLACEHOLDER (1200 × 480)"
-  caption: "cuddles-hero-placeholder.png — Composite showing Cuddles mobile screens + Figma recommendation flows"
+  title: "HERO VISUAL"
+  caption: "Cover showing Cuddles screens"
+  image: "../../assets/images/cs-001/hero.png"
 tldr:
   eyebrow: "AT A GLANCE"
   heading: "Overview"
@@ -42,46 +54,120 @@ tldr:
 ---
 
 import CaseStudySection from "../../components/case-study/CaseStudySection.astro";
+import ContextBoundariesSplit from "../../components/case-study/ContextBoundariesSplit.astro";
 import TwoColumnGrid from "../../components/case-study/TwoColumnGrid.astro";
 import InfoCard from "../../components/case-study/InfoCard.astro";
-import ImagePlaceholder from "../../components/common/ImagePlaceholder.astro";
+import MethodologySerpentine from "../../components/case-study/MethodologySerpentine.astro";
 import ProcessStageGrid from "../../components/case-study/ProcessStageGrid.astro";
 import BreakdownCard from "../../components/case-study/BreakdownCard.astro";
 import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
+import ReferenceLinksList from "../../components/case-study/ReferenceLinksList.astro";
+import breakdown1Before from "../../assets/images/cs-001/breakdown-1-before.png";
+import breakdown1After from "../../assets/images/cs-001/breakdown-1-after.png";
+import breakdown1Wireframe from "../../assets/images/cs-001/breakdown-1-wireframe.png";
+import breakdown2Before from "../../assets/images/cs-001/breakdown-2-before.png";
+import breakdown2After from "../../assets/images/cs-001/breakdown-2-after.png";
+import breakdown3Before from "../../assets/images/cs-001/breakdown-3-before.png";
+import breakdown3After from "../../assets/images/cs-001/breakdown-3-after.png";
+import breakdown4Before from "../../assets/images/cs-001/breakdown-4-before.png";
+import breakdown4After from "../../assets/images/cs-001/breakdown-4-after.png";
+import breakdown4Wireframe from "../../assets/images/cs-001/breakdown-4-wireframe.png";
 
-<CaseStudySection eyebrow="01 — CONTEXT" heading="Problem Statement & Constraints">
-  <TwoColumnGrid columns={2}>
-    <InfoCard variant="elevated" title="Why This Audit Happened">
-      <p>
-        AI coding tools are great at turning an idea into a working app quickly, but AI without UX expertise rarely produces a satisfactory, usable product.
-      </p>
-      <p>
-        Clavis Data brought me in to answer: &ldquo;AI is great in realising an ambition, but the usability remains questionable. What recommendations will make the overall experience genuinely usable?&rdquo;
-      </p>
-    </InfoCard>
-
-    <InfoCard variant="warm" title="Scope & Evaluation Boundaries">
-      <ul>
-        <li>
-          <strong>Target Users:</strong> Couples (including lower technical proficiency) coordinating daily fitness, finances, and meals in a localised context (e.g., &ldquo;Makan&rdquo;).
-        </li>
-        <li>
-          <strong>Platform:</strong> Android v1.17.3, re-verified on v1.18.2 across Login/Signup, Money, Gym, Food, and Partner Sharing.
-        </li>
-        <li>
-          <strong>Constraints:</strong> Expert inspection prior to user recruitment; Settings deep-dive and tablet responsiveness were out of scope.
-        </li>
-      </ul>
-    </InfoCard>
-
-  </TwoColumnGrid>
+<CaseStudySection
+  eyebrow="01 — CONTEXT"
+  heading="Problem Statement & Constraints"
+>
+  <ContextBoundariesSplit
+    narrativeTitle="Why This Audit Happened"
+    narrativeParagraphs={[
+      "AI coding tools are great at turning an idea into a working app quickly, but AI without UX expertise rarely produces a satisfactory, usable product.",
+      "Clavis Data brought me in to answer the following:",
+    ]}
+    narrativeQuote={`"AI is able to realise my ambition, but I am doubtful about the usability. What can I do to make the overall experience genuinely usable?"`}
+    boundariesTitle="Scope & Evaluation Boundaries"
+    boundaries={[
+      {
+        pill: "Users",
+        pillTone: "green",
+        iconSrc: "/icons/cs-001/users.svg",
+        title: "Couples",
+        body: "Coordinating activities on fitness, finances & meals.",
+      },
+      {
+        pill: "Platform",
+        pillTone: "neutral",
+        iconSrc: "/icons/cs-001/platform.svg",
+        title: "Android",
+        body: "v1.17.3 & v1.18.2 across 4 modules.",
+      },
+      {
+        pill: "Constraints",
+        pillTone: "coral",
+        iconSrc: "/icons/cs-001/constraints.svg",
+        title: "Expert Audit",
+        body: "Only expert inspection, no settings and responsiveness check.",
+      },
+    ]}
+  />
 </CaseStudySection>
 
 <CaseStudySection eyebrow="02 — METHODOLOGY" heading="Human Judgement + AI Acceleration">
-  <ImagePlaceholder
-    title="WORKFLOW DIAGRAM — Images/CS-001/cuddles-ai-workflow-diagram.jpg"
-    caption="3-step workflow: Real-device testing (Human) → UX Knowledge Base scan (AI Agent) → Triage & Figma redesign (Human)"
-    height="280px"
+  <MethodologySerpentine
+    heading="Methodology"
+    subheading="A six-step approach to reviewing Cuddles, blending expert UX evaluation with AI-assisted workflow."
+    arrowRightSrc="/icons/cs-001/arrow-right.svg"
+    arrowDownSrc="/icons/cs-001/arrow-down.svg"
+    arrowLeftSrc="/icons/cs-001/arrow-left.svg"
+    steps={[
+      {
+        number: "01",
+        title: "Product exploration",
+        description:
+          "Explored and familiarised ourselves with the application to understand the features, functionalities and intended use.",
+        iconSrc: "/icons/cs-001/step-01.svg",
+        tint: "light",
+      },
+      {
+        number: "02",
+        title: "User journey identification",
+        description:
+          "Identified user goals and documented the steps required to achieve them.",
+        iconSrc: "/icons/cs-001/step-02.svg",
+        tint: "mid",
+      },
+      {
+        number: "03",
+        title: "UX evaluation",
+        description:
+          "Inspected the application using selected UX principles and usability heuristics.",
+        iconSrc: "/icons/cs-001/step-03.svg",
+        tint: "light",
+      },
+      {
+        number: "04",
+        title: "UX findings documentation",
+        description:
+          "Recorded usability problems, supporting evidence, user impacts and relevant UX principles.",
+        iconSrc: "/icons/cs-001/step-04.svg",
+        tint: "light",
+      },
+      {
+        number: "05",
+        title: "Assessment and prioritisation",
+        description:
+          "Assessed the severity of UX findings and prioritised improvement opportunities.",
+        iconSrc: "/icons/cs-001/step-05.svg",
+        tint: "mid",
+      },
+      {
+        number: "06",
+        title: "Recommendations",
+        description:
+          "Developed recommendations to address identified issues and improve the overall experience.",
+        iconSrc: "/icons/cs-001/step-06.svg",
+        tint: "dark",
+      },
+    ]}
   />
 
 <ProcessStageGrid
@@ -124,9 +210,7 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
 />
 
   <InfoCard variant="tinted" title="Strengths Worth Highlighting (30 Positive Observations)">
-    <p>
-      Cuddles excelled at 1-tap balance settlement, context-adaptive cardio fields, clear offline workout data persistence, time-of-day meal defaulting, and an empathetic disconnection flow (&ldquo;I am moving to another account&rdquo; vs. &ldquo;We are going our own ways&rdquo; with typed END SHARING confirmation).
-    </p>
+    Cuddles excelled at 1-tap balance settlement, context-adaptive cardio fields, clear offline workout data persistence, time-of-day meal defaulting, and an empathetic disconnection flow (&ldquo;I am moving to another account&rdquo; vs. &ldquo;We are going our own ways&rdquo; with typed END SHARING confirmation).
   </InfoCard>
 </CaseStudySection>
 
@@ -152,16 +236,26 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
       'A confirmation toast.',
     ]}
     beforeVisual={{
-      title: 'BEFORE — cuddles-f006-pairing-before.png',
-      caption: 'User A stuck on invite screen; User B skips sharing consent',
+      title: 'BEFORE',
+      caption: 'Before: User A stays stuck on the invite code screen with no live sync; User B is thrown straight to the Dashboard without a sharing-scope prompt.',
+      image: breakdown1Before,
+      fit: 'contain',
+      format: 'png',
     }}
     afterVisual={{
-      title: 'AFTER — cuddles-f006-pairing-after.png',
-      caption: 'Sharing Scope consent step + live Pairing Request / Waiting state',
+      title: 'AFTER',
+      caption: 'After: Added Sharing Scope consent step, live Pairing Request / Waiting state, and "Partner paired." confirmation.',
+      image: breakdown1After,
+      fit: 'contain',
+      format: 'png',
     }}
     flowVisual={{
-      title: 'SUGGESTED WIREFRAMES — cuddles-f006-pairing-flow.png',
-      caption: 'High-fi two-sided pairing flows (Base/Options, Pairing Request, Waiting to Pair, Success toast)',
+      title: 'SUGGESTED WIREFRAMES',
+      caption: 'High-fidelity two-sided pairing wireframes from Figma (Base / Options, Pairing Request, Waiting to Pair, and Success toast).',
+      image: breakdown1Wireframe,
+      fit: 'contain',
+      format: 'png',
+      height: '600px',
     }}
   />
 
@@ -184,13 +278,20 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
     "Moved actions into a contextual ⋮ menu.",
   ]}
   beforeVisual={{
-    title: "BEFORE — cuddles-money-ia-before.png",
+    title: "BEFORE",
     caption:
-      "Oversized view toggle, recall-only search, buried Monthly Breakdowns",
+      "Before: Oversized view toggle, recall-only search, and buried Monthly Breakdowns.",
+    image: breakdown2Before,
+    fit: "contain",
+    format: "png",
   }}
   afterVisual={{
-    title: "AFTER — cuddles-money-ia-after.png",
-    caption: "Surfaced summary link, compact filter & ⋮ controls beside Search",
+    title: "AFTER",
+    caption:
+      "After: Surfaced summary link with compact filter and overflow controls beside Search.",
+    image: breakdown2After,
+    fit: "contain",
+    format: "png",
   }}
 />
 
@@ -216,14 +317,20 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
     "Replaced ▼ with a clock icon and aligned sheets to MD3.",
   ]}
   beforeVisual={{
-    title: "BEFORE — cuddles-signifiers-before.png",
+    title: "BEFORE",
     caption:
-      "Interactive links share identical colour and weight with static labels",
+      "Before: Interactive links share identical colour and weight with static labels.",
+    image: breakdown3Before,
+    fit: "contain",
+    format: "png",
   }}
   afterVisual={{
-    title: "AFTER — cuddles-signifiers-after.png",
+    title: "AFTER",
     caption:
-      "Brand-tinted button affordance, * / (Optional) labels & inline validation",
+      "Link changed to button if colour must be retained, along with an icon.",
+    image: breakdown3After,
+    fit: "contain",
+    format: "png",
   }}
 />
 
@@ -248,16 +355,26 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
       'Swapped Finish vs. Return button priority.',
     ]}
     beforeVisual={{
-      title: 'BEFORE — cuddles-gym-before.png',
-      caption: 'Hidden hamburger list, top-placed alternative & mixed action scopes',
+      title: 'BEFORE',
+      caption: 'Before: Hidden hamburger list, top-placed alternative, and mixed action scopes.',
+      image: breakdown4Before,
+      fit: 'contain',
+      format: 'png',
     }}
     afterVisual={{
-      title: 'AFTER — cuddles-gym-after.png',
-      caption: 'Exercise actions moved to ⋮ menu; + Add exercise isolated at bottom',
+      title: 'AFTER',
+      caption: 'After: Exercise actions moved to the overflow menu; "+ Add exercise" isolated at the bottom.',
+      image: breakdown4After,
+      fit: 'contain',
+      format: 'png',
     }}
     flowVisual={{
-      title: 'RECOMMENDED FLOW — cuddles-new-gym-flow.png',
-      caption: "Full-width Show all exercises bar, drag-to-reorder, Complete exercise & Jakob's Law colour-priority swap",
+      title: 'RECOMMENDED FLOW',
+      caption: 'Recommended flow: Full-width "Show all exercises" bar, drag-to-reorder, complete exercise, and Jakob\'s Law colour-priority swap.',
+      image: breakdown4Wireframe,
+      fit: 'contain',
+      format: 'png',
+      height: '600px',
     }}
   />
 </CaseStudySection>
@@ -316,5 +433,19 @@ import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
         2. Conduct a dedicated WCAG 2.2 and multi-device/tablet responsiveness pass.
       </p>
     </InfoCard>
+
   </TwoColumnGrid>
+</CaseStudySection>
+
+<CaseStudySection eyebrow="06 — LINKS & REFERENCES" heading="Links & References">
+  <ReferenceLinksList
+    items={[
+      {
+        category: 'APPLICATION',
+        title: 'Cuddles — Couple Tracking App',
+        url: 'https://cuddles.clavis-data.com/',
+        buttonLabel: 'Visit Site',
+      },
+    ]}
+  />
 </CaseStudySection>

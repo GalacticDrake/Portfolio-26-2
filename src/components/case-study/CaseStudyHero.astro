@@ -1,26 +1,30 @@
 ---
+import type { ImageMetadata } from 'astro';
 import PageContainer from '../layout/PageContainer.astro';
 import MetadataStrip from './MetadataStrip.astro';
-import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+import MediaFrame from '../common/MediaFrame.astro';
 
 interface Props {
   title: string;
   subtitle: string;
   tags: string[];
   metadata: { label: string; value: string }[];
+  brandColors?: { label: string; token: string; hex: string }[];
   heroVisual: {
     title: string;
     caption: string;
-    imageSrc?: string;
+    image?: ImageMetadata;
+    preview?: boolean;
+    fit?: 'cover' | 'contain';
   };
 }
 
-const { title, subtitle, tags, metadata, heroVisual } = Astro.props;
+const { title, subtitle, tags, metadata, brandColors, heroVisual } = Astro.props;
 ---
 
 <section class="cs-hero">
   <PageContainer class="cs-hero__inner">
-    <a href="/" class="cs-hero__back">← Back to Portfolio</a>
+    <a href="/#case-studies" class="cs-hero__back">← Back to Portfolio</a>
 
     <div class="cs-hero__title-block">
       <div class="cs-hero__tags">
@@ -37,12 +41,14 @@ const { title, subtitle, tags, metadata, heroVisual } = Astro.props;
       <p class="cs-hero__subtitle">{subtitle}</p>
     </div>
 
-    <MetadataStrip items={metadata} />
+    <MetadataStrip items={metadata} brandColors={brandColors} />
 
-    <ImagePlaceholder
+    <MediaFrame
       title={heroVisual.title}
       caption={heroVisual.caption}
-      imageSrc={heroVisual.imageSrc}
+      image={heroVisual.image}
+      preview={heroVisual.preview}
+      fit={heroVisual.fit}
       class="cs-hero__visual"
     />
   </PageContainer>

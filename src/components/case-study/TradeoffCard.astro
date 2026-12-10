@@ -58,7 +58,8 @@ const {
     {
       recommended && (
         <p class="cs-tradeoff__rec">
-          <strong>{recommendedLabel}</strong> {recommended}
+          {recommendedLabel && <><strong>{recommendedLabel}</strong>{' '}</>}
+          {recommended}
         </p>
       )
     }

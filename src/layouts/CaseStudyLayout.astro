@@ -12,6 +12,7 @@ interface Props {
     subtitle: string;
     tags: string[];
     metadata: { label: string; value: string }[];
+    brandColors?: { label: string; token: string; hex: string }[];
     heroVisual: {
       title: string;
       caption: string;
@@ -36,6 +37,7 @@ const { frontmatter } = Astro.props;
       subtitle={frontmatter.subtitle}
       tags={frontmatter.tags}
       metadata={frontmatter.metadata}
+      brandColors={frontmatter.brandColors}
       heroVisual={frontmatter.heroVisual}
     />
 

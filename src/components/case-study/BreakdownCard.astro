@@ -1,10 +1,15 @@
 ---
-import ImagePlaceholder from '../common/ImagePlaceholder.astro';
+import type { ImageMetadata } from 'astro';
+import MediaFrame from '../common/MediaFrame.astro';
 
 export interface BreakdownVisual {
   title: string;
   caption: string;
-  imageSrc?: string;
+  image?: ImageMetadata;
+  fit?: 'cover' | 'contain';
+  format?: 'webp' | 'png' | 'avif' | 'jpeg';
+  preview?: boolean;
+  height?: string;
 }
 
 interface Props {
@@ -68,28 +73,46 @@ const {
   </div>
 
   <div class="cs-breakdown__pair">
-    <ImagePlaceholder
-      title={beforeVisual.title}
-      caption={beforeVisual.caption}
-      imageSrc={beforeVisual.imageSrc}
-      height="360px"
-    />
-    <ImagePlaceholder
-      title={afterVisual.title}
-      caption={afterVisual.caption}
-      imageSrc={afterVisual.imageSrc}
-      height="360px"
-    />
+    <figure class="cs-breakdown__slot">
+      <MediaFrame
+        title={beforeVisual.title}
+        caption={beforeVisual.caption}
+        image={beforeVisual.image}
+        fit={beforeVisual.fit}
+        format={beforeVisual.format}
+        preview={beforeVisual.preview}
+        height={beforeVisual.height ?? '360px'}
+      />
+      {beforeVisual.caption && <figcaption class="cs-breakdown__caption">{beforeVisual.caption}</figcaption>}
+    </figure>
+    <figure class="cs-breakdown__slot">
+      <MediaFrame
+        title={afterVisual.title}
+        caption={afterVisual.caption}
+        image={afterVisual.image}
+        fit={afterVisual.fit}
+        format={afterVisual.format}
+        preview={afterVisual.preview}
+        height={afterVisual.height ?? '360px'}
+      />
+      {afterVisual.caption && <figcaption class="cs-breakdown__caption">{afterVisual.caption}</figcaption>}
+    </figure>
   </div>
 
   {
     flowVisual && (
-      <ImagePlaceholder
-        title={flowVisual.title}
-        caption={flowVisual.caption}
-        imageSrc={flowVisual.imageSrc}
-        height="300px"
-      />
+      <figure class="cs-breakdown__slot">
+        <MediaFrame
+          title={flowVisual.title}
+          caption={flowVisual.caption}
+          image={flowVisual.image}
+          fit={flowVisual.fit}
+          format={flowVisual.format}
+          preview={flowVisual.preview}
+          height={flowVisual.height ?? '300px'}
+        />
+        {flowVisual.caption && <figcaption class="cs-breakdown__caption">{flowVisual.caption}</figcaption>}
+      </figure>
     )
   }
 </article>
@@ -177,6 +200,24 @@ const {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--spacing-xl);
+  }
+
+  .cs-breakdown__slot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .cs-breakdown__caption {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-muted);
+    text-align: center;
+    width: 100%;
   }
 
   @media (max-width: 960px) {
