@@ -1,0 +1,141 @@
+---
+export interface ReferenceLinkItem {
+  category: string;
+  title: string;
+  url: string;
+  buttonLabel: string;
+}
+
+interface Props {
+  items: ReferenceLinkItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="cs-ref-list">
+  {
+    items.map((item) => (
+      <article class="cs-ref-card">
+        <div class="cs-ref-card__info">
+          <p class="cs-ref-card__category">{item.category}</p>
+          <h3 class="cs-ref-card__title">{item.title}</h3>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cs-ref-card__url"
+          >
+            {item.url}
+          </a>
+        </div>
+
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cs-ref-card__btn"
+        >
+          <span>{item.buttonLabel}</span>
+          <img src="/icons/external-arrow.svg" alt="" width="14" height="14" aria-hidden="true" />
+        </a>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .cs-ref-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-base);
+    width: 100%;
+  }
+
+  .cs-ref-card {
+    background-color: var(--surface-elevated);
+    border: var(--stroke-thin) solid var(--border-hairline);
+    border-radius: 16px;
+    padding: var(--spacing-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-xl);
+  }
+
+  .cs-ref-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+    flex: 1;
+  }
+
+  .cs-ref-card__category {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .cs-ref-card__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 26px;
+    color: var(--ink-primary);
+  }
+
+  .cs-ref-card__url {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--cs-ref-link, var(--accent-deep));
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .cs-ref-card__url:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cs-ref-card__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-base) var(--spacing-xl);
+    border-radius: 8px;
+    background-color: var(--cs-ref-btn-bg, var(--accent-primary));
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-decoration: none;
+    transition: filter 150ms ease;
+  }
+
+  .cs-ref-card__btn:hover {
+    filter: brightness(1.08);
+  }
+
+  @media (max-width: 720px) {
+    .cs-ref-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spacing-base);
+    }
+
+    .cs-ref-card__btn {
+      width: 100%;
+    }
+  }
+</style>

@@ -61,6 +61,7 @@ import MethodologySerpentine from "../../components/case-study/MethodologySerpen
 import ModuleCard from "../../components/case-study/ModuleCard.astro";
 import ConceptShowcaseCard from "../../components/case-study/ConceptShowcaseCard.astro";
 import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
+import ReferenceLinksList from "../../components/case-study/ReferenceLinksList.astro";
 import module1Img from "../../assets/images/dc-001/module-1.png";
 import module2Img from "../../assets/images/dc-001/module-2.png";
 import module3Img from "../../assets/images/dc-001/module-3.png";
@@ -250,4 +251,29 @@ import module5Img from "../../assets/images/dc-001/module-5.png";
     />
 
   </TwoColumnGrid>
+</CaseStudySection>
+
+<CaseStudySection eyebrow="04 — LINKS & REFERENCES" heading="Links & References">
+  <ReferenceLinksList
+    items={[
+      {
+        category: 'FIGMA DESIGN FILE',
+        title: 'Osiris Enterprise IMS — Design Canvas',
+        url: 'https://www.figma.com/design/yB20TaORzDRtIhb6DC9eG2/Enterprise-Management-System-Prototype-%7C-OSIRIS-%7C-3rd-Prize---Protothon-2026--Team-Pixlay-qUIn?node-id=40-1668&t=IRuHtK5E8AmKt4iO-0',
+        buttonLabel: 'Open Figma',
+      },
+      {
+        category: 'INTERACTIVE PROTOTYPE',
+        title: 'Osiris Enterprise IMS — Clickable Prototype',
+        url: 'https://www.figma.com/proto/yB20TaORzDRtIhb6DC9eG2/Team-Pixlay-qUIn_OSIRIS-Management-System?node-id=25-2738&viewport=176%2C-3799%2C0.42&t=XUgd82izs8GwrGKl-1&scaling=scale-down&content-scaling=fixed&page-id=21%3A1601&starting-point-node-id=25%3A2738',
+        buttonLabel: 'Launch Prototype',
+      },
+      {
+        category: 'PITCH DECK',
+        title: 'Team Pixlay — Protothon 2026 Submission Deck',
+        url: 'https://www.figma.com/slides/hc5Uuj5rUPWt4DJNaZ5w97/Team-Pixlay-qUIn_OSIRIS-Management-System?node-id=1-660&t=XtUEWTpDblz36pD2-0',
+        buttonLabel: 'View Slides',
+      },
+    ]}
+  />
 </CaseStudySection>

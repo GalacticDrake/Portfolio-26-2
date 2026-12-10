@@ -34,7 +34,7 @@ tldr:
   eyebrow: "AT A GLANCE"
   heading: "Overview"
   kpis:
-    - value: "86"
+    - value: "86*"
       label: "Survey Responses"
     - value: "12"
       label: "Contextual Inquiries"
@@ -62,6 +62,7 @@ import SurveySynthesisSplit from "../../components/case-study/SurveySynthesisSpl
 import ConceptShowcaseCard from "../../components/case-study/ConceptShowcaseCard.astro";
 import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
 import ProcessStageGrid from "../../components/case-study/ProcessStageGrid.astro";
+import ReferenceLinksList from "../../components/case-study/ReferenceLinksList.astro";
 import concept1AbsoluteKwh from "../../assets/images/cs-002/concept-1-absolute-kwh.png";
 import concept1AbsoluteCurrency from "../../assets/images/cs-002/concept-1-absolute-currency.png";
 import concept1Percentage from "../../assets/images/cs-002/concept-1-percentage.png";
@@ -86,7 +87,7 @@ import concept2Vertical from "../../assets/images/cs-002/concept-2-vertical.png"
       },
       {
         number: '02',
-        title: 'Community survey (N = 86)',
+        title: 'Community survey (N = 86*)',
         description:
           'Quantified energy motivations (89.5% cost), smart-home setups, and household habits.',
         iconSrc: '/icons/cs-002/step-02.svg',
@@ -203,6 +204,7 @@ import concept2Vertical from "../../assets/images/cs-002/concept-2-vertical.png"
       'Contextual Design (Beyer & Holtzblatt): 12 remote interviews + contextual inquiry observing physical home setups.',
       'Process: data collection, to affinity mapping, to thematic analysis.',
     ]}
+    footnote="Note: Figures reflect the updated final analysed dataset (N = 86); the published OHF summary lists N = 84."
   />
 </CaseStudySection>
 
@@ -462,4 +464,29 @@ import concept2Vertical from "../../assets/images/cs-002/concept-2-vertical.png"
     </InfoCard>
 
   </TwoColumnGrid>
+</CaseStudySection>
+
+<CaseStudySection eyebrow="06 — LINKS & REFERENCES" heading="Links & References">
+  <ReferenceLinksList
+    items={[
+      {
+        category: 'PARTNER ORGANISATION',
+        title: 'Open Home Foundation',
+        url: 'https://www.openhomefoundation.org/',
+        buttonLabel: 'Visit Site',
+      },
+      {
+        category: 'RESEARCH PROJECT',
+        title: 'OHF Energy Management Research Project',
+        url: 'https://www.openhomefoundation.org/research/projects/energy-management/',
+        buttonLabel: 'View Research',
+      },
+      {
+        category: 'SMART ENERGY DEVICE & PLATFORM',
+        title: 'Home Assistant',
+        url: 'https://www.home-assistant.io/',
+        buttonLabel: 'Visit Site',
+      },
+    ]}
+  />
 </CaseStudySection>

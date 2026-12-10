@@ -131,6 +131,7 @@
   --cs-status-alert-bg: #f9e7df;
   --cs-status-alert: #b05f51;
   --cs-status-alert-ink: #8b3e30;
+  --cs-ref-link: #3e593a;
 
   /* CS-001 Footer Tokens */
   --footer-bg: #50654e;
@@ -164,6 +165,7 @@
   --cs-accent-coral: #ff7f50;
   --cs-placeholder-bg: #eef2f6;
   --cs-placeholder-border: #cbd5e1;
+  --cs-ref-btn-bg: #09293b;
 
   /* CS-002 Footer Tokens */
   --footer-bg: #09293b;
@@ -205,6 +207,7 @@
   --cs-status-alert-ink: #d92d20;
   --cs-placeholder-bg: #eef2f7;
   --cs-placeholder-border: #cbd5e1;
+  --cs-ref-btn-bg: #09293b;
   --cs-serp-bg: #eff6ff;
   --cs-serp-border: #e2e8f0;
   --cs-serp-title: #0f172a;

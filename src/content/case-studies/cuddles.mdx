@@ -61,6 +61,7 @@ import MethodologySerpentine from "../../components/case-study/MethodologySerpen
 import ProcessStageGrid from "../../components/case-study/ProcessStageGrid.astro";
 import BreakdownCard from "../../components/case-study/BreakdownCard.astro";
 import TradeoffCard from "../../components/case-study/TradeoffCard.astro";
+import ReferenceLinksList from "../../components/case-study/ReferenceLinksList.astro";
 import breakdown1Before from "../../assets/images/cs-001/breakdown-1-before.png";
 import breakdown1After from "../../assets/images/cs-001/breakdown-1-after.png";
 import breakdown1Wireframe from "../../assets/images/cs-001/breakdown-1-wireframe.png";
@@ -436,4 +437,17 @@ import breakdown4Wireframe from "../../assets/images/cs-001/breakdown-4-wirefram
     </InfoCard>
 
   </TwoColumnGrid>
+</CaseStudySection>
+
+<CaseStudySection eyebrow="06 — LINKS & REFERENCES" heading="Links & References">
+  <ReferenceLinksList
+    items={[
+      {
+        category: 'APPLICATION',
+        title: 'Cuddles — Couple Tracking App',
+        url: 'https://cuddles.clavis-data.com/',
+        buttonLabel: 'Visit Site',
+      },
+    ]}
+  />
 </CaseStudySection>

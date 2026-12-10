@@ -32,6 +32,7 @@ interface Props {
   themesTitle: string;
   themes: SynthesisTheme[];
   themesNote: string | string[];
+  footnote?: string;
 }
 
 const {
@@ -43,12 +44,14 @@ const {
   themesTitle,
   themes,
   themesNote,
+  footnote,
 } = Astro.props;
 
 const themeNotes = Array.isArray(themesNote) ? themesNote : [themesNote];
 ---
 
-<div class="cs-research-split">
+<div class="cs-research-block">
+  <div class="cs-research-split">
   <!-- Left: Survey Motivations Card -->
   <article class="cs-survey-card">
     <h3 class="cs-research-card__title">{surveyTitle}</h3>
@@ -130,9 +133,32 @@ const themeNotes = Array.isArray(themesNote) ? themesNote : [themesNote];
 
     {themeNotes.map((note) => <p class="cs-themes-note">{note}</p>)}
   </article>
+  </div>
+
+  {
+    footnote && (
+      <p class="cs-research-footnote">
+        <strong>*</strong> {footnote}
+      </p>
+    )
+  }
 </div>
 
 <style>
+  .cs-research-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-base);
+    width: 100%;
+  }
+
+  .cs-research-footnote {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--ink-muted);
+  }
   .cs-research-split {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
